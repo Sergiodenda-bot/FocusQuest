@@ -139,275 +139,6 @@
             backdrop-filter: blur(8px);
         }
 
-        /* =========================================================
-           SEASONAL DECORATIONS (Driven strictly by Active Pet Skin)
-           ========================================================= */
-
-        /* 1. CHRISTMAS */
-        body.season-christmas::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 8px;
-            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 70%, transparent 100%);
-            box-shadow: 0 3px 14px rgba(255, 255, 255, 0.55);
-            z-index: 98;
-            pointer-events: none;
-        }
-        body.season-christmas::after {
-            content: '🎄';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 36px;
-            z-index: 99;
-            pointer-events: none;
-            filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.5));
-        }
-
-        .season-christmas-card {
-            position: relative;
-            border-top: 4px solid #f8fafc !important;
-            box-shadow: inset 0 6px 12px -6px rgba(255, 255, 255, 0.45), 0 4px 15px -3px rgba(220, 38, 38, 0.25);
-        }
-        .season-christmas-card::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: 8px;
-            width: 30px;
-            height: 24px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M18 4 C12 6, 4 12, 3 20 C9 19, 15 14, 18 8 Z' fill='%2315803d' stroke='%23166534' stroke-width='1'/%3E%3Cpath d='M18 4 C24 6, 32 12, 33 20 C27 19, 21 14, 18 8 Z' fill='%2316a34a' stroke='%2315803d' stroke-width='1'/%3E%3Cpath d='M18 2 L18 10' stroke='%2378350f' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='11' r='2.8' fill='%23ef4444'/%3E%3Ccircle cx='21' cy='11' r='2.8' fill='%23dc2626'/%3E%3Ccircle cx='18' cy='14.5' r='2.8' fill='%23f87171'/%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            pointer-events: none;
-            z-index: 10;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
-        }
-        .season-christmas-card::after {
-            content: '🎄';
-            position: absolute;
-            top: -10px;
-            right: 8px;
-            font-size: 22px;
-            pointer-events: none;
-            z-index: 10;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
-        }
-
-        /* 2. HALLOWEEN */
-        body.season-hallow::before {
-            content: '🎃';
-            position: fixed;
-            top: 12px;
-            left: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-            filter: drop-shadow(0 4px 10px rgba(249, 115, 22, 0.5));
-        }
-        body.season-hallow::after {
-            content: '👻';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-            filter: drop-shadow(0 4px 10px rgba(168, 85, 247, 0.5));
-        }
-        .season-hallow-card {
-            position: relative;
-            border-color: rgba(249, 115, 22, 0.45) !important;
-            box-shadow: 0 4px 15px -3px rgba(147, 51, 234, 0.25);
-        }
-        .season-hallow-card::before {
-            content: '🎃';
-            position: absolute;
-            top: -9px;
-            left: 8px;
-            font-size: 18px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .season-hallow-card::after {
-            content: '👻';
-            position: absolute;
-            top: -9px;
-            right: 8px;
-            font-size: 18px;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        /* 3. AUTUMN */
-        body.season-autumn::before {
-            content: '🍁';
-            position: fixed;
-            top: 12px;
-            left: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        body.season-autumn::after {
-            content: '🍂';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        .season-autumn-card {
-            position: relative;
-            border-color: rgba(217, 119, 6, 0.45) !important;
-        }
-        .season-autumn-card::before {
-            content: '🍁';
-            position: absolute;
-            top: -8px;
-            left: 8px;
-            font-size: 17px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .season-autumn-card::after {
-            content: '🍂';
-            position: absolute;
-            top: -8px;
-            right: 8px;
-            font-size: 17px;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        /* 4. WINTER */
-        body.season-winter::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 6px;
-            background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 70%, transparent 100%);
-            z-index: 98;
-            pointer-events: none;
-        }
-        body.season-winter::after {
-            content: '❄️';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        .season-winter-card {
-            position: relative;
-            border-top: 3px solid #bae6fd !important;
-        }
-        .season-winter-card::before {
-            content: '❄️';
-            position: absolute;
-            top: -8px;
-            left: 8px;
-            font-size: 16px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .season-winter-card::after {
-            content: '☃️';
-            position: absolute;
-            top: -9px;
-            right: 8px;
-            font-size: 18px;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        /* 5. SPRING */
-        body.season-spring::before {
-            content: '🌸';
-            position: fixed;
-            top: 12px;
-            left: 16px;
-            font-size: 30px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        body.season-spring::after {
-            content: '🌷';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 30px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        .season-spring-card {
-            position: relative;
-            border-color: rgba(244, 114, 182, 0.4) !important;
-        }
-        .season-spring-card::before {
-            content: '🌸';
-            position: absolute;
-            top: -8px;
-            left: 8px;
-            font-size: 16px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .season-spring-card::after {
-            content: '🌷';
-            position: absolute;
-            top: -8px;
-            right: 8px;
-            font-size: 16px;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        /* 6. SUMMER */
-        body.season-summer::before {
-            content: '☀️';
-            position: fixed;
-            top: 12px;
-            left: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        body.season-summer::after {
-            content: '🌴';
-            position: fixed;
-            top: 12px;
-            right: 16px;
-            font-size: 32px;
-            z-index: 99;
-            pointer-events: none;
-        }
-        .season-summer-card {
-            position: relative;
-            border-color: rgba(250, 204, 21, 0.4) !important;
-        }
-        .season-summer-card::before {
-            content: '☀️';
-            position: absolute;
-            top: -8px;
-            left: 8px;
-            font-size: 16px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .season-summer-card::after {
-            content: '🌴';
-            position: absolute;
-            top: -8px;
-            right: 8px;
-            font-size: 17px;
-            pointer-events: none;
-            z-index: 10;
-        }
-
         /* Sidebar Transitions */
         #sidebar, #aiHistorySidebar {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -554,7 +285,7 @@
             </button>
         </div>
 
-        <!-- Level & Rank UI (with Duolingo-style Flame & Number between Rank Emblem and Shop) -->
+        <!-- Level & Rank UI (Points placed left next to Shop button) -->
         <div class="p-4 mx-4 mt-4 rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-indigo-950/75 border border-indigo-500/35 shadow-xl shrink-0 space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <div id="userRankBadge" class="rank-bronze px-2.5 py-1 rounded-xl font-black text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md shrink-0">
@@ -570,17 +301,21 @@
                         <path id="flameInnerPath" d="M12.2 12.2C12.2 12.2 9.6 14.6 9.6 16.8C9.6 18.3 10.8 19.6 12.2 19.6C13.7 19.6 14.9 18.3 14.9 16.8C14.9 15.1 13.4 13.6 12.2 12.2Z" fill="#94a3b8"/>
                     </svg>
                 </div>
-                <div class="text-xs text-indigo-200 font-semibold shrink-0"><span id="userPointsDisplay" class="text-amber-400 font-extrabold text-base">0</span> pts</div>
             </div>
 
-            <div class="flex items-center justify-between text-xs">
-                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
-                    LEVEL <span id="userLevelDisplay" class="text-amber-300 text-sm font-black ml-0.5">1</span>
+            <div class="flex items-center justify-between text-xs gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30 shrink-0">
+                    LVL <span id="userLevelDisplay" class="text-amber-300 text-sm font-black ml-0.5">1</span>
                 </span>
-                <button onclick="app.openModal('shopModal')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-md flex items-center space-x-1 transition transform hover:scale-105 active:scale-95 uppercase tracking-wider">
-                    <i class="fa-solid fa-store text-xs"></i>
-                    <span>SHOP</span>
-                </button>
+                <div class="flex items-center space-x-2 ml-auto">
+                    <div class="text-xs text-indigo-200 font-semibold whitespace-nowrap bg-slate-950/70 px-2.5 py-1 rounded-xl border border-amber-500/25">
+                        <span id="userPointsDisplay" class="text-amber-400 font-extrabold text-sm tabular-nums">0</span> pts
+                    </div>
+                    <button onclick="app.openModal('shopModal')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-md flex items-center space-x-1 transition transform hover:scale-105 active:scale-95 uppercase tracking-wider shrink-0">
+                        <i class="fa-solid fa-store text-xs"></i>
+                        <span>SHOP</span>
+                    </button>
+                </div>
             </div>
 
             <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden border border-indigo-500/30 shadow-inner p-0.5">
@@ -717,7 +452,7 @@
                     </div>
                     <div>
                         <h3 class="font-extrabold text-sm sm:text-base text-white">Daily Bet Active</h3>
-                        <p class="text-xs text-slate-300 mt-0.5">Tasks done inside specific time slots earn <span class="text-amber-400 font-bold" id="todayPointBonusLabel">+3 Points</span> (+2 for today's general tasks, +1 for other days).</p>
+                        <p class="text-xs text-slate-300 mt-0.5">Tasks done inside specific time slots earn <span class="text-amber-400 font-bold" id="todayPointBonusLabel">+3 Points</span> (+2 for today's general tasks, +1 for undated/other days).</p>
                     </div>
                 </div>
                 <div class="flex items-center justify-between sm:justify-start space-x-3 bg-slate-950/70 px-4 py-2.5 rounded-xl border border-slate-800 shrink-0">
@@ -838,7 +573,7 @@
 
                             <div class="relative flex-1 flex items-center">
                                 <input type="text" id="aiChatInput" placeholder="Ask AI to schedule tasks, analyze files/photos, explain topics..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 pr-10 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500">
-                                <button type="button" id="mic-btn-aiChatInput" onclick="app.startVoiceInput('aiChatInput')" class="absolute right-3 text-slate-400 hover:text-cyan-400 transition" title="Voice Input">
+                                <button type="button" id="mic-btn-aiChatInput" onclick="app.startVoiceInput('aiChatInput')" class="absolute right-3 text-slate-400 hover:text-cyan-400 transition" title="Voice Input (Toggle On/Off)">
                                     <i class="fa-solid fa-microphone text-sm"></i>
                                 </button>
                             </div>
@@ -868,7 +603,7 @@
                                 <i class="fa-solid fa-calendar-week text-indigo-400"></i>
                                 <span>Weekly Calendar Planner</span>
                             </h3>
-                            <p id="plannerHeaderSubtitle" class="text-xs text-slate-400 mt-0.5">Double-tap any day to zoom into day view. Today tasks give 2-3 pts; other days give 1 pt.</p>
+                            <p id="plannerHeaderSubtitle" class="text-xs text-slate-400 mt-0.5">Double-tap any day to zoom into day view. Today tasks give 2-3 pts; undated/other days give 1 pt.</p>
                         </div>
                     </div>
                     <div id="weeklyNavControls" class="flex items-center space-x-2">
@@ -897,7 +632,7 @@
                 <div class="relative w-full sm:w-80 flex items-center">
                     <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
                     <input type="text" id="taskSearchInput" oninput="app.handleSearch(this.value)" placeholder="Search tasks..." class="w-full bg-slate-900/85 border border-slate-700/80 rounded-xl pl-10 pr-10 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
-                    <button type="button" id="mic-btn-taskSearchInput" onclick="app.startVoiceInput('taskSearchInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Search via voice">
+                    <button type="button" id="mic-btn-taskSearchInput" onclick="app.startVoiceInput('taskSearchInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Search via voice (Toggle On/Off)">
                         <i class="fa-solid fa-microphone text-sm"></i>
                     </button>
                 </div>
@@ -979,7 +714,7 @@
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Task Title</label>
                 <div class="relative flex items-center">
                     <input type="text" id="taskTitleInput" required placeholder="e.g., Complete Math Assignment" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 pr-10 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-                    <button type="button" id="mic-btn-taskTitleInput" onclick="app.startVoiceInput('taskTitleInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Title">
+                    <button type="button" id="mic-btn-taskTitleInput" onclick="app.startVoiceInput('taskTitleInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Title (Toggle On/Off)">
                         <i class="fa-solid fa-microphone text-sm"></i>
                     </button>
                 </div>
@@ -989,7 +724,7 @@
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Instructions / Notes (Optional)</label>
                 <div class="relative flex items-center">
                     <textarea id="taskDescriptionInput" rows="2" placeholder="e.g., Read pages 40-55..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 pr-10 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
-                    <button type="button" id="mic-btn-taskDescriptionInput" onclick="app.startVoiceInput('taskDescriptionInput')" class="absolute right-3 top-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Notes">
+                    <button type="button" id="mic-btn-taskDescriptionInput" onclick="app.startVoiceInput('taskDescriptionInput')" class="absolute right-3 top-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Notes (Toggle On/Off)">
                         <i class="fa-solid fa-microphone text-sm"></i>
                     </button>
                 </div>
@@ -1013,7 +748,7 @@
                     <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">End Time (Optional)</label>
                     <input type="time" id="taskEndTimeInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
                 </div>
-                <p class="text-[10px] text-amber-400 col-span-2 font-semibold">Today tasks give 3 pts (in time slot) or 2 pts. Other days give 1 pt.</p>
+                <p class="text-[10px] text-amber-400 col-span-2 font-semibold">Today tasks give 3 pts (in time slot) or 2 pts. Undated/Other days give 1 pt.</p>
             </div>
 
             <div>
@@ -1190,7 +925,7 @@
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Category Name</label>
                 <div class="relative flex items-center">
                     <input type="text" id="categoryNameInput" required placeholder="e.g., Coding, Fitness" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 pr-10 py-2.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-                    <button type="button" id="mic-btn-categoryNameInput" onclick="app.startVoiceInput('categoryNameInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Category">
+                    <button type="button" id="mic-btn-categoryNameInput" onclick="app.startVoiceInput('categoryNameInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Category (Toggle On/Off)">
                         <i class="fa-solid fa-microphone text-sm"></i>
                     </button>
                 </div>
@@ -1293,7 +1028,7 @@
         </div>
         <div class="p-6 space-y-4">
             <p class="text-xs text-slate-300 leading-relaxed">
-                Manually trigger midnight check. Uncompleted tasks for today will deduct **-2 points per missed task**, stay visible with a locked red cross in the Weekly Planner, and one-time tasks return to the All Tasks Pool as undated. If 7+ tasks were completed today, a **+2 point High-Volume bonus** will be awarded!
+                Manually trigger midnight check. Uncompleted tasks scheduled exactly for this day deduct <strong>-2 points per missed task</strong> (regardless of 2 or 3 pts value) and remain marked with a red cross. Undated tasks or tasks for other days are never deducted. If 7+ tasks were completed today, a <strong>+2 point High-Volume bonus</strong> will be awarded!
             </p>
             <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-400" id="debugUncompletedSummary">
             </div>
@@ -1330,7 +1065,7 @@
                     <label class="block text-xs font-medium text-slate-300 mb-1">Your Name (For Motivational Popups)</label>
                     <div class="relative flex items-center">
                         <input type="text" id="userNameInput" placeholder="Enter your name..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 pr-10 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
-                        <button type="button" id="mic-btn-userNameInput" onclick="app.startVoiceInput('userNameInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Name">
+                        <button type="button" id="mic-btn-userNameInput" onclick="app.startVoiceInput('userNameInput')" class="absolute right-3 text-slate-400 hover:text-indigo-400 transition" title="Dictate Name (Toggle On/Off)">
                             <i class="fa-solid fa-microphone text-sm"></i>
                         </button>
                     </div>
@@ -1349,7 +1084,7 @@
                         <option value="Asia/Tokyo">Japan - Tokyo (JST)</option>
                         <option value="Australia/Sydney">Australia - Sydney (AEST)</option>
                     </select>
-                    <p class="text-[11px] text-amber-400 mt-1 font-semibold">Today tasks give 2-3 points; other days give 1 point.</p>
+                    <p class="text-[11px] text-amber-400 mt-1 font-semibold">Today tasks give 2-3 points; undated/other days give 1 point.</p>
                 </div>
             </div>
 
@@ -1379,6 +1114,18 @@
                 </div>
             </div>
 
+            <!-- Auto-Delete Completed Tasks after 1 Week Toggle -->
+            <div class="flex items-center justify-between border-t border-slate-800 pt-4">
+                <div class="pr-3">
+                    <h4 class="text-sm font-bold text-slate-200">Auto-Delete Completed Tasks (7 Days)</h4>
+                    <p class="text-xs text-slate-400">Remove completed undated &amp; one-time tasks after 1 week. Multiple-day &amp; recurring tasks are kept. A small archived note stays in the Weekly Planner.</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                    <input type="checkbox" id="autoDeleteToggle" onchange="app.toggleAutoDeleteCompleted(this.checked)" class="sr-only peer">
+                    <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                </label>
+            </div>
+
             <div class="flex items-center justify-between border-t border-slate-800 pt-4">
                 <div>
                     <h4 class="text-sm font-bold text-slate-200">Sound Effects (Web Audio)</h4>
@@ -1390,21 +1137,21 @@
                 </label>
             </div>
 
-            <!-- Firebase Cloud Sync Section & Synchronize all devices -->
+            <!-- Firebase Cloud Sync Section (Secret code NOT shown or prefilled) -->
             <div class="pt-4 border-t border-slate-800 space-y-4">
                 <div>
                     <h4 class="text-sm font-bold text-indigo-400 flex items-center space-x-2">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Firebase Realtime Cloud Sync &amp; Creator Code</span>
+                        <span>Firebase Realtime Cloud Sync</span>
                     </h4>
-                    <p class="text-xs text-slate-300 mt-1">Sync tasks, points, levels, pets, and unlocks instantly between devices using a shared Account Key / Sync Code, or enter <span class="font-mono text-amber-300">FQCREATOR2026</span>.</p>
+                    <p class="text-xs text-slate-300 mt-1">Sync tasks, points, levels, pets, and unlocks instantly between devices using a shared Account Key / Sync Code.</p>
                 </div>
 
                 <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Your Active Sync Code / Creator Code</label>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Your Active Sync Code</label>
                         <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-                            <input type="text" id="syncCodeDisplay" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500" placeholder="e.g., FQ-XYZ or FQCREATOR2026">
+                            <input type="text" id="syncCodeDisplay" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500" placeholder="Enter your sync code...">
                             <div class="flex space-x-2">
                                 <button onclick="app.copySyncCode()" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold whitespace-nowrap transition flex items-center justify-center space-x-1.5">
                                     <i class="fa-solid fa-copy"></i>
@@ -1425,7 +1172,10 @@
                             <p class="text-[10px] text-slate-400 mt-1 text-center">Synchronizes latest coins, inventory &amp; tasks cleanly across devices.</p>
                         </div>
 
-                        <div class="mt-2 text-right">
+                        <div class="mt-2 flex items-center justify-between">
+                            <button id="exitCreatorModeBtn" onclick="app.exitCreatorMode()" class="hidden text-xs text-amber-400 hover:text-amber-300 font-bold underline transition">
+                                Exit Special Mode
+                            </button>
                             <button onclick="app.createNewSyncCodePrompt()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline transition flex items-center justify-end space-x-1 ml-auto">
                                 <i class="fa-solid fa-plus-circle text-xs"></i>
                                 <span>Create New Code (Start Fresh)</span>
@@ -1501,6 +1251,8 @@ const FIREBASE_CONFIG = {
     measurementId: "G-HTCYWZKX18"
 };
 
+const CREATOR_WORKSPACE_KEY = 'FQCREATOR2026';
+
 const PET_CATALOGUE = [
     { id: 'pet-cat', type: 'pet', group: 'Mammals', subGroup: 'Carnivores', name: 'Focus Kitten', cost: 15, icon: '🐱', desc: 'A cozy house cat cheering your study sessions.' },
     { id: 'pet-dog', type: 'pet', group: 'Mammals', subGroup: 'Carnivores', name: 'Loyal Puppy', cost: 20, icon: '🐶', desc: 'Always stays by your side while studying.' },
@@ -1528,28 +1280,28 @@ const PET_CATALOGUE = [
 ];
 
 const SEASONAL_CATALOGUE = [
-    { id: 'sea-winter-polar', type: 'pet', season: 'Winter', seasonClass: 'season-winter', name: 'Polar Bear Companion', cost: 50, icon: '🐻‍❄️', desc: 'Cozy winter polar bear with snowy UI decorations.' },
-    { id: 'sea-winter-penguin', type: 'pet', season: 'Winter', seasonClass: 'season-winter', name: 'Chilly Penguin', cost: 40, icon: '🐧', desc: 'Slides through cold study sessions with frost decorations.' },
+    { id: 'sea-winter-polar', type: 'pet', season: 'Winter', name: 'Polar Bear Companion', cost: 50, icon: '🐻‍❄️', desc: 'Cozy winter polar bear companion.' },
+    { id: 'sea-winter-penguin', type: 'pet', season: 'Winter', name: 'Chilly Penguin', cost: 40, icon: '🐧', desc: 'Slides through cold study sessions.' },
     { id: 'sea-winter-frost-theme', type: 'theme', season: 'Winter', name: 'Blue Ocean Theme', cost: 60, themeClass: 'theme-blue', desc: 'Crisp blue gradient glow.' },
 
-    { id: 'sea-spring-chick', type: 'pet', season: 'Spring', seasonClass: 'season-spring', name: 'Spring Hatchling', cost: 30, icon: '🐥', desc: 'Fresh new beginnings with cherry blossom decorations.' },
-    { id: 'sea-spring-bee', type: 'pet', season: 'Spring', seasonClass: 'season-spring', name: 'Busy Honeybee', cost: 35, icon: '🐝', desc: 'Buzzes around completing daily tasks with spring flowers.' },
+    { id: 'sea-spring-chick', type: 'pet', season: 'Spring', name: 'Spring Hatchling', cost: 30, icon: '🐥', desc: 'Fresh new beginnings companion.' },
+    { id: 'sea-spring-bee', type: 'pet', season: 'Spring', name: 'Busy Honeybee', cost: 35, icon: '🐝', desc: 'Buzzes around completing daily tasks.' },
     { id: 'sea-spring-mint-theme', type: 'theme', season: 'Spring', name: 'Spring Green Gradient', cost: 55, themeClass: 'theme-green', desc: 'Vibrant green theme.' },
 
-    { id: 'sea-summer-flamingo', type: 'pet', season: 'Summer', seasonClass: 'season-summer', name: 'Tropical Flamingo', cost: 45, icon: '🦩', desc: 'Brings warm summer sun & palm tree decorations.' },
-    { id: 'sea-summer-crab', type: 'pet', season: 'Summer', seasonClass: 'season-summer', name: 'Sunny Beach Crab', cost: 35, icon: '🦀', desc: 'Pinches down overdue task lists in summer vibes.' },
+    { id: 'sea-summer-flamingo', type: 'pet', season: 'Summer', name: 'Tropical Flamingo', cost: 45, icon: '🦩', desc: 'Warm summer vibes companion.' },
+    { id: 'sea-summer-crab', type: 'pet', season: 'Summer', name: 'Sunny Beach Crab', cost: 35, icon: '🦀', desc: 'Pinches down overdue task lists.' },
     { id: 'sea-summer-solar-theme', type: 'theme', season: 'Summer', name: 'Light Orange Summer', cost: 60, themeClass: 'theme-light-orange', desc: 'Bright summer orange with high-contrast cards.' },
 
-    { id: 'sea-autumn-squirrel', type: 'pet', season: 'Autumn', seasonClass: 'season-autumn', name: 'Nutty Squirrel', cost: 35, icon: '🐿️', desc: 'Hoards completed tasks with colorful autumn leaves.' },
-    { id: 'sea-autumn-hedgehog', type: 'pet', season: 'Autumn', seasonClass: 'season-autumn', name: 'Autumn Hedgehog', cost: 40, icon: '🦔', desc: 'Rustles through falling maple & oak leaf blocks.' },
+    { id: 'sea-autumn-squirrel', type: 'pet', season: 'Autumn', name: 'Nutty Squirrel', cost: 35, icon: '🐿️', desc: 'Hoards completed tasks cleanly.' },
+    { id: 'sea-autumn-hedgehog', type: 'pet', season: 'Autumn', name: 'Autumn Hedgehog', cost: 40, icon: '🦔', desc: 'Cozy autumn study companion.' },
     { id: 'sea-autumn-sands-theme', type: 'theme', season: 'Autumn', name: 'Warm Brown Autumn', cost: 55, themeClass: 'theme-brown', desc: 'Warm brown oak gradient.' },
 
-    { id: 'sea-hallow-bat', type: 'pet', season: 'Halloween', seasonClass: 'season-hallow', name: 'Vampire Bat Companion', cost: 50, icon: '🦇', desc: 'Spooky Halloween companion with pumpkins & ghosts.' },
-    { id: 'sea-hallow-ghost', type: 'pet', season: 'Halloween', seasonClass: 'season-hallow', name: 'Spooky Phantom', cost: 55, icon: '👻', desc: 'Haunts away procrastination with spooky decor.' },
+    { id: 'sea-hallow-bat', type: 'pet', season: 'Halloween', name: 'Vampire Bat Companion', cost: 50, icon: '🦇', desc: 'Spooky Halloween companion.' },
+    { id: 'sea-hallow-ghost', type: 'pet', season: 'Halloween', name: 'Spooky Phantom', cost: 55, icon: '👻', desc: 'Haunts away procrastination.' },
     { id: 'sea-hallow-rose-theme', type: 'theme', season: 'Halloween', name: 'Spooky Violet Theme', cost: 70, themeClass: 'theme-violet', desc: 'Deep violet gradient glow.' },
 
-    { id: 'sea-xmas-reindeer', type: 'pet', season: 'Christmas', seasonClass: 'season-christmas', name: 'Rudolph Reindeer', cost: 60, icon: '🦌', desc: 'Festive snow caps, mistletoe & Christmas trees!' },
-    { id: 'sea-xmas-santa', type: 'pet', season: 'Christmas', seasonClass: 'season-christmas', name: 'Festive Elf', cost: 50, icon: '🧑‍🎄', desc: 'Holiday snow, mistletoe & Christmas tree decorations!' },
+    { id: 'sea-xmas-reindeer', type: 'pet', season: 'Christmas', name: 'Rudolph Reindeer', cost: 60, icon: '🦌', desc: 'Festive reindeer companion.' },
+    { id: 'sea-xmas-santa', type: 'pet', season: 'Christmas', name: 'Festive Elf', cost: 50, icon: '🧑‍🎄', desc: 'Festive holiday companion.' },
     { id: 'sea-xmas-pastel-theme', type: 'theme', season: 'Christmas', name: 'Festive Red Gradient', cost: 65, themeClass: 'theme-red', desc: 'Magical crimson holiday glow.' }
 ];
 
@@ -1647,37 +1399,12 @@ collectionCounts.forEach(count => {
 class FocusQuestApp {
     constructor() {
         this.syncCode = localStorage.getItem('focusquest_sync_code') || this.generateSyncCode();
-        
+        this.previousRegularSyncCode = localStorage.getItem('focusquest_regular_sync_code') || (this.syncCode.toUpperCase() !== CREATOR_WORKSPACE_KEY ? this.syncCode : null);
+
         this.tasks = [];
-        this.categories = [
-            { id: 'cat-general', name: 'General', icon: 'fa-folder', color: '#6366f1' },
-            { id: 'cat-work', name: 'Work / Study', icon: 'fa-briefcase', color: '#3b82f6' },
-            { id: 'cat-health', name: 'Health & Fitness', icon: 'fa-heart-pulse', color: '#10b981' },
-            { id: 'cat-personal', name: 'Personal', icon: 'fa-user', color: '#f59e0b' }
-        ];
-        
-        this.user = {
-            name: 'Warrior',
-            timezone: 'auto',
-            points: 0,
-            level: 1,
-            xp: 0,
-            activeTitle: 'Procrastinator',
-            activeTheme: 'theme-midnight',
-            activeSeasonClass: '',
-            activePet: '🐱',
-            activePetId: 'pet-cat',
-            activeRank: { tier: 'Bronze', cssClass: 'rank-bronze', icon: 'fa-shield-halved' },
-            inventory: ['theme-midnight', 'pet-cat', 'rank-bronze'],
-            streakFreezes: 0,
-            unlockedAchievements: [],
-            currentStreak: 0,
-            lastCompletedDate: null,
-            lastSettlementDate: null,
-            notificationsEnabled: false,
-            notificationOffset: 0,
-            stateVersion: 1
-        };
+        this.archivedPlannerNotes = {}; // { [dateISO]: [{ id, title, completedAt }] }
+        this.categories = this.getDefaultCategories();
+        this.user = this.getDefaultUser();
 
         this.aiLanguage = localStorage.getItem('focusquest_ai_lang') || 'de';
         this.appLanguage = localStorage.getItem('focusquest_app_lang') || this.aiLanguage || 'de';
@@ -1686,6 +1413,7 @@ class FocusQuestApp {
         this.aiPlanningState = {};
         this.activeRecognition = null;
         this.activeMicInputId = null;
+        this.isMicManuallyActive = false;
         this.aiChats = [
             {
                 id: 'chat-default',
@@ -1724,16 +1452,57 @@ class FocusQuestApp {
         this.init();
     }
 
+    getDefaultCategories() {
+        return [
+            { id: 'cat-general', name: 'General', icon: 'fa-folder', color: '#6366f1' },
+            { id: 'cat-work', name: 'Work / Study', icon: 'fa-briefcase', color: '#3b82f6' },
+            { id: 'cat-health', name: 'Health & Fitness', icon: 'fa-heart-pulse', color: '#10b981' },
+            { id: 'cat-personal', name: 'Personal', icon: 'fa-user', color: '#f59e0b' }
+        ];
+    }
+
+    getDefaultUser() {
+        return {
+            name: 'Warrior',
+            timezone: 'auto',
+            points: 0,
+            level: 1,
+            xp: 0,
+            activeTitle: 'Procrastinator',
+            activeTheme: 'theme-midnight',
+            activeSeasonClass: '',
+            activePet: '🐱',
+            activePetId: 'pet-cat',
+            activeRank: { tier: 'Bronze', cssClass: 'rank-bronze', icon: 'fa-shield-halved' },
+            inventory: ['theme-midnight', 'pet-cat', 'rank-bronze'],
+            streakFreezes: 0,
+            unlockedAchievements: [],
+            currentStreak: 0,
+            lastCompletedDate: null,
+            lastSettlementDate: null,
+            notificationsEnabled: false,
+            notificationOffset: 0,
+            autoDeleteCompleted: false,
+            stateVersion: 1
+        };
+    }
+
+    isCreatorMode() {
+        return (this.syncCode || '').toUpperCase() === CREATOR_WORKSPACE_KEY;
+    }
+
     init() {
         this.setupModalBackdropListeners();
         this.setupDateHeader();
         this.loadLocalStorage();
         this.initFirebase();
         this.checkMidnightAutoSettlement();
+        this.cleanupOldCompletedTasks();
         this.render();
         
         setInterval(() => {
             this.checkMidnightAutoSettlement();
+            this.cleanupOldCompletedTasks();
             this.checkScheduledNotifications();
         }, 30000);
     }
@@ -1816,23 +1585,43 @@ class FocusQuestApp {
             toast.style.opacity = '0';
             toast.style.transition = 'opacity 0.3s ease';
             setTimeout(() => toast.remove(), 300);
-        }, 3500);
+        }, 3800);
+    }
+
+    /* =========================================
+       VOICE INPUT: TOGGLE ON/OFF + ERROR HANDLING
+       ========================================= */
+    stopActiveVoiceInput() {
+        this.isMicManuallyActive = false;
+        const prevBtnId = this.activeMicInputId;
+        if (this.activeRecognition) {
+            try { this.activeRecognition.stop(); } catch (e) {}
+            this.activeRecognition = null;
+        }
+        this.activeMicInputId = null;
+        if (prevBtnId) {
+            const btn = document.getElementById(`mic-btn-${prevBtnId}`);
+            if (btn) btn.classList.remove('mic-recording');
+        }
     }
 
     startVoiceInput(inputId) {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            this.showMotivationalToast("Speech recognition is not supported in this browser. Try Chrome or Edge.");
+            this.showMotivationalToast("🎤 Spracherkennung wird in diesem Browser nicht unterstützt. Bitte nutze Chrome oder Edge.");
             return;
         }
 
-        // Toggle off if the same mic button is clicked while listening
-        if (this.activeRecognition && this.activeMicInputId === inputId) {
-            try { this.activeRecognition.stop(); } catch (e) {}
+        // Toggle off if clicked again while listening on the same input
+        if (this.isMicManuallyActive && this.activeMicInputId === inputId) {
+            this.stopActiveVoiceInput();
+            this.showMotivationalToast("🎤 Mikrofon ausgeschaltet.");
             return;
         }
+
+        // Stop any other active recording cleanly first
         if (this.activeRecognition) {
-            try { this.activeRecognition.stop(); } catch (e) {}
+            this.stopActiveVoiceInput();
         }
 
         const micBtn = document.getElementById(`mic-btn-${inputId}`);
@@ -1850,31 +1639,32 @@ class FocusQuestApp {
 
         const recognition = new SpeechRecognition();
         recognition.lang = langMap[selectedLang] || navigator.language || 'de-DE';
-        recognition.continuous = false;
+        recognition.continuous = true;
         recognition.interimResults = true;
         recognition.maxAlternatives = 1;
 
         this.activeRecognition = recognition;
         this.activeMicInputId = inputId;
+        this.isMicManuallyActive = true;
 
         if (micBtn) micBtn.classList.add('mic-recording');
-        this.showMotivationalToast(`🎤 Listening (${recognition.lang})... Speak now!`);
+        this.showMotivationalToast(`🎤 Mikrofon aktiv (${recognition.lang}) – klicke erneut zum Ausschalten.`);
 
         const baseText = inputElem.value ? inputElem.value.trim() + ' ' : '';
-        let finalTranscript = '';
+        let committedText = '';
 
         recognition.onresult = (event) => {
             let interimTranscript = '';
             for (let i = event.resultIndex; i < event.results.length; ++i) {
                 const chunk = event.results[i][0].transcript;
                 if (event.results[i].isFinal) {
-                    finalTranscript += chunk + ' ';
+                    committedText += chunk + ' ';
                 } else {
                     interimTranscript += chunk;
                 }
             }
 
-            const combined = (baseText + finalTranscript + interimTranscript).replace(/\s+/g, ' ').trim();
+            const combined = (baseText + committedText + interimTranscript).replace(/\s+/g, ' ').trim();
             inputElem.value = combined;
             inputElem.dispatchEvent(new Event('input', { bubbles: true }));
             if (inputId === 'taskSearchInput') {
@@ -1884,29 +1674,49 @@ class FocusQuestApp {
 
         recognition.onerror = (event) => {
             if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                this.showMotivationalToast("🎤 Microphone access blocked. Please allow microphone permission in your browser.");
+                this.stopActiveVoiceInput();
+                this.showMotivationalToast("🎤 Mikrofon-Zugriff blockiert. Bitte erlaube das Mikrofon in den Browser-Einstellungen.");
+            } else if (event.error === 'network') {
+                this.stopActiveVoiceInput();
+                this.showMotivationalToast("🎤 Netzwerkfehler bei der Spracherkennung. Bitte Verbindung prüfen und erneut auf das Mikrofon klicken.");
+            } else if (event.error === 'audio-capture') {
+                this.stopActiveVoiceInput();
+                this.showMotivationalToast("🎤 Kein Mikrofon gefunden. Bitte prüfe dein Aufnahmegerät.");
             } else if (event.error === 'no-speech') {
-                this.showMotivationalToast("🎤 No speech detected. Please try speaking closer to the microphone.");
+                // Keep listening if user just paused while speaking long sentences
+                return;
+            } else if (event.error === 'aborted') {
+                this.stopActiveVoiceInput();
             } else {
-                this.showMotivationalToast(`🎤 Voice input error: ${event.error}`);
+                this.stopActiveVoiceInput();
+                this.showMotivationalToast(`🎤 Sprachfehler (${event.error}). Bitte erneut versuchen.`);
             }
         };
 
         recognition.onend = () => {
-            if (micBtn) micBtn.classList.remove('mic-recording');
-            if (this.activeRecognition === recognition) {
-                this.activeRecognition = null;
-                this.activeMicInputId = null;
+            // Auto-restart if user has not manually turned the mic off
+            if (this.isMicManuallyActive && this.activeMicInputId === inputId) {
+                try {
+                    recognition.start();
+                    return;
+                } catch (e) {
+                    this.stopActiveVoiceInput();
+                    this.showMotivationalToast("🎤 Verbindung zur Spracherkennung unterbrochen. Klicke zum Neustarten.");
+                }
+            } else {
+                if (micBtn) micBtn.classList.remove('mic-recording');
+                if (this.activeRecognition === recognition) {
+                    this.activeRecognition = null;
+                    this.activeMicInputId = null;
+                }
             }
         };
 
         try {
             recognition.start();
         } catch (e) {
-            if (micBtn) micBtn.classList.remove('mic-recording');
-            this.activeRecognition = null;
-            this.activeMicInputId = null;
-            this.showMotivationalToast("🎤 Could not start voice input. Please try again.");
+            this.stopActiveVoiceInput();
+            this.showMotivationalToast("🎤 Mikrofon konnte nicht gestartet werden. Bitte erneut klicken.");
         }
     }
 
@@ -1940,6 +1750,61 @@ class FocusQuestApp {
     setNotificationOffset(offsetMinutes) {
         this.user.notificationOffset = parseInt(offsetMinutes) || 0;
         this.saveLocalStorage();
+    }
+
+    toggleAutoDeleteCompleted(enabled) {
+        this.user.autoDeleteCompleted = !!enabled;
+        this.user.stateVersion = (this.user.stateVersion || 1) + 1;
+        this.saveLocalStorage();
+        if (enabled) {
+            this.cleanupOldCompletedTasks();
+            this.showMotivationalToast("Auto-Delete aktiviert: Erledigte einmalige & undated Tasks werden nach 7 Tagen entfernt (Weekly-Planner-Spur bleibt erhalten).");
+        } else {
+            this.showMotivationalToast("Auto-Delete deaktiviert.");
+        }
+    }
+
+    cleanupOldCompletedTasks() {
+        if (!this.user.autoDeleteCompleted) return;
+        const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+        const now = Date.now();
+        let removedCount = 0;
+
+        this.tasks = this.tasks.filter(task => {
+            // Multiple-Day & Recurring tasks are ALWAYS excluded
+            if (task.frequencyType === 'multiple' || task.frequencyType === 'recurring') {
+                return true;
+            }
+            // Only remove completed one-time or undated tasks
+            const isCompleted = !!task.completed;
+            if (!isCompleted) return true;
+
+            const completedTs = task.completedAt || task.updatedAt || 0;
+            if (completedTs > 0 && (now - completedTs) >= sevenDaysMs) {
+                // Leave a small archived trace/note in the Weekly Planner on that day
+                const traceDate = task.lastCompletedDate || task.dueDate || this.getTodayISO();
+                if (!this.archivedPlannerNotes) this.archivedPlannerNotes = {};
+                if (!Array.isArray(this.archivedPlannerNotes[traceDate])) {
+                    this.archivedPlannerNotes[traceDate] = [];
+                }
+                const alreadyArchived = this.archivedPlannerNotes[traceDate].some(n => n.id === task.id);
+                if (!alreadyArchived) {
+                    this.archivedPlannerNotes[traceDate].push({
+                        id: task.id,
+                        title: task.title,
+                        completedAt: completedTs
+                    });
+                }
+                removedCount++;
+                return false;
+            }
+            return true;
+        });
+
+        if (removedCount > 0) {
+            this.saveLocalStorage();
+            this.render();
+        }
     }
 
     checkScheduledNotifications() {
@@ -2009,6 +1874,16 @@ class FocusQuestApp {
 
     connectFirebaseSync() {
         if (!this.db || !this.syncCode) return;
+        // Strict isolation: Creator workspace never syncs with regular user Firebase paths
+        if (this.isCreatorMode()) {
+            if (this.dbRef) {
+                this.dbRef.off();
+                this.dbRef = null;
+            }
+            this.updateSyncBadge(true, 'Isolated');
+            return;
+        }
+
         this.updateSyncBadge(true, 'Syncing...');
         const sanitizedCode = this.syncCode.replace(/[.#$/[\]]/g, "_");
         
@@ -2046,6 +1921,10 @@ class FocusQuestApp {
                 });
                 this.categories = Array.from(mergedCatsMap.values());
 
+                if (cloudData.archivedPlannerNotes && typeof cloudData.archivedPlannerNotes === 'object') {
+                    this.archivedPlannerNotes = { ...this.archivedPlannerNotes, ...cloudData.archivedPlannerNotes };
+                }
+
                 if (cloudData.aiChats && Array.isArray(cloudData.aiChats)) {
                     this.aiChats = cloudData.aiChats;
                 }
@@ -2066,12 +1945,12 @@ class FocusQuestApp {
                         this.user.level = cu.level ?? this.user.level;
                         this.user.xp = cu.xp ?? this.user.xp;
                         this.user.streakFreezes = cu.streakFreezes ?? this.user.streakFreezes;
+                        this.user.autoDeleteCompleted = cu.autoDeleteCompleted ?? this.user.autoDeleteCompleted;
                         this.user.stateVersion = cloudVersion;
                         if (cu.activeTheme) this.user.activeTheme = cu.activeTheme;
                         if (cu.activePet) this.user.activePet = cu.activePet;
                         if (cu.activePetId) this.user.activePetId = cu.activePetId;
                         if (cu.activeRank) this.user.activeRank = cu.activeRank;
-                        if (cu.activeSeasonClass !== undefined) this.user.activeSeasonClass = cu.activeSeasonClass;
                     } else if (localVersion > cloudVersion) {
                         this.syncToCloud();
                     } else {
@@ -2103,18 +1982,24 @@ class FocusQuestApp {
     }
 
     forceSynchronizeAllDispositivos() {
+        if (this.isCreatorMode()) {
+            this.showMotivationalToast("Dieser Modus ist lokal isoliert und synchronisiert nicht mit der regulären Version.");
+            return;
+        }
         this.user.stateVersion = (this.user.stateVersion || 1) + 1;
         this.saveLocalStorage(true);
         this.showMotivationalToast("Synchronize all devices complete! Latest coins, inventory & tasks synced.");
     }
 
     syncToCloud() {
+        if (this.isCreatorMode()) return;
         if (!this.dbRef || this.isSyncingFromCloud) return;
         const nowTimestamp = Date.now();
         localStorage.setItem(this.getStorageKey('updated_at'), nowTimestamp);
 
         const payload = {
             tasks: this.tasks,
+            archivedPlannerNotes: this.archivedPlannerNotes,
             categories: this.categories,
             aiChats: this.aiChats,
             user: this.user,
@@ -2125,31 +2010,44 @@ class FocusQuestApp {
 
     saveLocalStorage(pushToCloud = true) {
         localStorage.setItem(this.getStorageKey('tasks'), JSON.stringify(this.tasks));
+        localStorage.setItem(this.getStorageKey('archivedNotes'), JSON.stringify(this.archivedPlannerNotes));
         localStorage.setItem(this.getStorageKey('categories'), JSON.stringify(this.categories));
         localStorage.setItem(this.getStorageKey('aiChats'), JSON.stringify(this.aiChats));
         localStorage.setItem(this.getStorageKey('user'), JSON.stringify(this.user));
         localStorage.setItem('focusquest_sync_code', this.syncCode);
-        if (pushToCloud) this.syncToCloud();
+        if (!this.isCreatorMode()) {
+            this.previousRegularSyncCode = this.syncCode;
+            localStorage.setItem('focusquest_regular_sync_code', this.syncCode);
+        }
+        if (pushToCloud && !this.isCreatorMode()) this.syncToCloud();
     }
 
     loadLocalStorage() {
         const storedTasks = localStorage.getItem(this.getStorageKey('tasks'));
+        const storedNotes = localStorage.getItem(this.getStorageKey('archivedNotes'));
         const storedCats = localStorage.getItem(this.getStorageKey('categories'));
         const storedChats = localStorage.getItem(this.getStorageKey('aiChats'));
         const storedUser = localStorage.getItem(this.getStorageKey('user'));
 
-        if (storedTasks) this.tasks = JSON.parse(storedTasks);
-        if (storedCats) this.categories = JSON.parse(storedCats);
-        if (storedChats) {
-            this.aiChats = JSON.parse(storedChats);
-            if (this.aiChats.length > 0) this.currentAiChatId = this.aiChats[0].id;
-        }
+        // Always reset in-memory state first so workspaces never leak into each other
+        this.tasks = storedTasks ? JSON.parse(storedTasks) : [];
+        this.archivedPlannerNotes = storedNotes ? JSON.parse(storedNotes) : {};
+        this.categories = storedCats ? JSON.parse(storedCats) : this.getDefaultCategories();
+        this.aiChats = storedChats ? JSON.parse(storedChats) : [
+            {
+                id: 'chat-default',
+                title: 'New Study Chat',
+                messages: [
+                    { sender: 'ai', text: 'Hallo! Ich bin dein AI Focus Assistant. Sag mir einfach, was du vorhast – oder lade eine Datei/ein Foto hoch!' }
+                ]
+            }
+        ];
+        if (this.aiChats.length > 0) this.currentAiChatId = this.aiChats[0].id;
 
-        if (storedUser) {
-            this.user = { ...this.user, ...JSON.parse(storedUser) };
-        }
+        this.user = storedUser ? { ...this.getDefaultUser(), ...JSON.parse(storedUser) } : this.getDefaultUser();
 
         if (this.user.streakFreezes === undefined) this.user.streakFreezes = 0;
+        if (this.user.autoDeleteCompleted === undefined) this.user.autoDeleteCompleted = false;
         if (!this.user.stateVersion) this.user.stateVersion = 1;
 
         this.tasks.forEach(t => {
@@ -2159,8 +2057,17 @@ class FocusQuestApp {
 
         this.applyActiveThemeAndSeason();
 
+        // Never display or prefill the secret creator code in Settings
         const syncDisplay = document.getElementById('syncCodeDisplay');
-        if (syncDisplay) syncDisplay.value = this.syncCode;
+        if (syncDisplay) {
+            syncDisplay.value = this.isCreatorMode() ? '' : this.syncCode;
+        }
+
+        const exitCreatorBtn = document.getElementById('exitCreatorModeBtn');
+        if (exitCreatorBtn) {
+            if (this.isCreatorMode()) exitCreatorBtn.classList.remove('hidden');
+            else exitCreatorBtn.classList.add('hidden');
+        }
 
         const nameInput = document.getElementById('userNameInput');
         if (nameInput) nameInput.value = this.user.name || 'Warrior';
@@ -2174,6 +2081,9 @@ class FocusQuestApp {
         const notifOffsetSelect = document.getElementById('notificationOffsetSelect');
         if (notifOffsetSelect) notifOffsetSelect.value = this.user.notificationOffset || 0;
 
+        const autoDeleteToggle = document.getElementById('autoDeleteToggle');
+        if (autoDeleteToggle) autoDeleteToggle.checked = !!this.user.autoDeleteCompleted;
+
         const aiLangSelect = document.getElementById('aiLanguageSelect');
         if (aiLangSelect) aiLangSelect.value = this.aiLanguage;
 
@@ -2182,22 +2092,16 @@ class FocusQuestApp {
         this.applyAppTranslations();
     }
 
+    // Seasonal decorations removed completely; pet head/skin stays in sidebar
     getEffectiveSeasonClass() {
-        if (this.user.activePetId) {
-            const activePetItem = SHOP_ITEMS.find(i => i.id === this.user.activePetId);
-            if (activePetItem) {
-                return activePetItem.seasonClass || '';
-            }
-        }
-        return this.user.activeSeasonClass || '';
+        return '';
     }
 
     applyActiveThemeAndSeason() {
         let theme = this.user.activeTheme || 'theme-midnight';
-        let seasonClass = this.getEffectiveSeasonClass();
-        this.user.activeSeasonClass = seasonClass;
+        this.user.activeSeasonClass = '';
         const isLightTheme = theme === 'theme-light-yellow' || theme === 'theme-light-orange';
-        document.body.className = `${theme} ${seasonClass} ${isLightTheme ? 'text-slate-900' : 'text-slate-100'} min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden`;
+        document.body.className = `${theme} ${isLightTheme ? 'text-slate-900' : 'text-slate-100'} min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden`;
     }
 
     saveProfileSettings() {
@@ -2215,16 +2119,17 @@ class FocusQuestApp {
 
     exportTasksToFile() {
         const backupData = {
-            syncCode: this.syncCode,
+            syncCode: this.isCreatorMode() ? 'CREATOR_ISOLATED' : this.syncCode,
             exportDate: new Date().toISOString(),
             tasks: this.tasks,
+            archivedPlannerNotes: this.archivedPlannerNotes,
             categories: this.categories,
             user: this.user
         };
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
         const downloadAnchor = document.createElement('a');
         downloadAnchor.setAttribute("href", dataStr);
-        downloadAnchor.setAttribute("download", `focusquest_backup_${this.syncCode}_${this.getTodayISO()}.json`);
+        downloadAnchor.setAttribute("download", `focusquest_backup_${this.getTodayISO()}.json`);
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
         downloadAnchor.remove();
@@ -2384,15 +2289,30 @@ class FocusQuestApp {
         });
     }
 
+    // Exact Point Rules:
+    // - 1 pt: Undated tasks (always 1 pt, never 2 or 3) OR tasks NOT scheduled for today
+    // - 2 pts: Tasks scheduled for today without active time slot
+    // - 3 pts: ONLY tasks scheduled for today completed INSIDE their startTime-endTime window
     calculateTaskPointValue(task, dateISO) {
         if (!dateISO) dateISO = this.getTodayISO();
-        
-        if (dateISO !== this.getTodayISO()) {
+        const todayISO = this.getTodayISO();
+
+        // Undated tasks ALWAYS give 1 point
+        if (task.frequencyType === 'undated') {
             return 1;
         }
 
-        if (!task.startTime) return 2;
+        // Tasks not scheduled for today give 1 point
+        if (dateISO !== todayISO || !this.isTaskScheduledForDate(task, todayISO)) {
+            return 1;
+        }
 
+        // Scheduled for today without time slot -> 2 points
+        if (!task.startTime) {
+            return 2;
+        }
+
+        // Scheduled for today WITH time slot -> 3 points ONLY if inside Start-End window
         const now = new Date();
         const currentHM = now.toTimeString().substring(0, 5);
         const startTime = task.startTime;
@@ -2426,6 +2346,9 @@ class FocusQuestApp {
         let missedTasksCount = 0;
 
         this.tasks.forEach(task => {
+            // Undated tasks are never penalized
+            if (task.frequencyType === 'undated') return;
+
             const wasAlreadyMissed = this.isTaskMissedOnDate(task, settlementDate);
             const scheduledForSettlementDay = this.isTaskScheduledForDate(task, settlementDate);
             const completedOnSettlementDay = this.isTaskCompletedOnDate(task, settlementDate);
@@ -2444,11 +2367,7 @@ class FocusQuestApp {
                     task.missedDates.push(settlementDate);
                 }
 
-                if (task.frequencyType === 'once') {
-                    task.frequencyType = 'undated';
-                    task.isToday = false;
-                    task.dueDate = '';
-                }
+                // Keep task with red cross (do NOT delete it)
                 task.completed = false;
                 task.updatedAt = Date.now();
             }
@@ -2462,6 +2381,7 @@ class FocusQuestApp {
                 this.user.currentStreak = 0;
             }
 
+            // Always deduct 2 points per uncompleted task scheduled for this day
             const penaltyPoints = missedTasksCount * 2;
             this.user.points = Math.max(0, (this.user.points || 0) - penaltyPoints);
             this.user.xp = Math.max(0, (this.user.xp || 0) - (penaltyPoints * 10));
@@ -2864,6 +2784,7 @@ class FocusQuestApp {
                     recurringDays,
                     isToday,
                     completed: false,
+                    completedAt: null,
                     lastCompletedDate: null,
                     completionHistory: {},
                     missedDates: [],
@@ -2953,12 +2874,14 @@ class FocusQuestApp {
 
         if (dateISO === this.getTodayISO()) {
             task.completed = nextState;
+            task.completedAt = nextState ? Date.now() : null;
         }
 
         const userName = this.user.name || 'Warrior';
 
         if (nextState) {
             task.lastCompletedDate = dateISO;
+            task.completedAt = Date.now();
 
             const yesterdayStr = this.getYesterdayISO();
             if (this.user.lastCompletedDate === yesterdayStr || this.user.lastCompletedDate === dateISO) {
@@ -3195,7 +3118,7 @@ class FocusQuestApp {
     }
 
     /* =========================================
-       AI FOCUS ASSISTANT METHODS
+       AI FOCUS ASSISTANT METHODS (WITH MEMORY & EXACT DAYS/TIMES)
        ========================================= */
 
     setAiLanguage(lang) {
@@ -3397,6 +3320,7 @@ class FocusQuestApp {
         const newChat = {
             id: 'chat-' + Date.now(),
             title: 'Study Session ' + (this.aiChats.length + 1),
+            lastConfirmedPlan: null,
             messages: [
                 { sender: 'ai', text: greetingMap[this.aiLanguage] || greetingMap.de }
             ]
@@ -3434,7 +3358,6 @@ class FocusQuestApp {
             this.showMotivationalToast("You must keep at least one chat session.");
             return;
         }
-        // Always ask in English before deleting a chat
         this.confirmDelete("Are you sure you want to delete this chat?", () => {
             this.aiChats = this.aiChats.filter(c => c.id !== chatId);
             if (this.currentAiChatId === chatId) {
@@ -3449,6 +3372,7 @@ class FocusQuestApp {
         const chat = this.aiChats.find(c => c.id === this.currentAiChatId);
         if (!chat) return;
         this.confirmDelete("Are you sure you want to clear all messages in this chat?", () => {
+            chat.lastConfirmedPlan = null;
             chat.messages = [{ sender: 'ai', text: this.aiLanguage === 'en' ? 'Chat cleared. How can I help you?' : 'Chat geleert. Wie kann ich dir helfen?' }];
             this.saveLocalStorage();
             this.renderAiAssistant();
@@ -3533,9 +3457,12 @@ class FocusQuestApp {
         const proposal = this.pendingAiProposals[proposalId];
         if (!proposal || !Array.isArray(proposal.tasks)) return;
 
+        const createdIds = [];
         proposal.tasks.forEach((pt, idx) => {
+            const taskId = 'task-ai-' + Date.now() + '-' + idx;
+            createdIds.push(taskId);
             const newTask = {
-                id: 'task-ai-' + Date.now() + '-' + idx,
+                id: taskId,
                 title: pt.title,
                 description: pt.description || 'AI-scheduled task',
                 startTime: pt.startTime || '16:00',
@@ -3549,6 +3476,7 @@ class FocusQuestApp {
                 recurringDays: [],
                 isToday: pt.dueDate === this.getTodayISO(),
                 completed: false,
+                completedAt: null,
                 lastCompletedDate: null,
                 completionHistory: {},
                 missedDates: [],
@@ -3558,6 +3486,18 @@ class FocusQuestApp {
             };
             this.tasks.unshift(newTask);
         });
+
+        // Save confirmed plan into chat memory so follow-up "change this again" requests know what to edit
+        const chat = this.aiChats.find(c => c.id === this.currentAiChatId);
+        if (chat) {
+            chat.lastConfirmedPlan = {
+                subject: proposal.subject || 'Lernen',
+                targetDates: proposal.tasks.map(t => t.dueDate),
+                durationMinutes: proposal.durationMinutes || 60,
+                preferredStartMin: proposal.preferredStartMin || 16 * 60,
+                createdTaskIds: createdIds
+            };
+        }
 
         delete this.pendingAiProposals[proposalId];
         this.saveLocalStorage();
@@ -3577,13 +3517,96 @@ class FocusQuestApp {
         }
     }
 
+    extractPreferredStartMinutes(lower) {
+        // Explicit time like "16:00", "16:30", "ab 16 Uhr", "16 uhr"
+        const explicitColon = lower.match(/(?:ab\s*)?(\d{1,2}):(\d{2})/);
+        if (explicitColon) {
+            const h = parseInt(explicitColon[1], 10);
+            const m = parseInt(explicitColon[2], 10);
+            if (h >= 0 && h <= 23 && m >= 0 && m <= 59) return h * 60 + m;
+        }
+        const explicitUhr = lower.match(/(?:ab\s*)?(\d{1,2})\s*(?:uhr|o'clock|h\b)/i);
+        if (explicitUhr) {
+            const h = parseInt(explicitUhr[1], 10);
+            if (h >= 0 && h <= 23) return h * 60;
+        }
+        if (lower.includes('morgen') || lower.includes('morning') || lower.includes('vormittag')) return 9 * 60;
+        if (lower.includes('abend') || lower.includes('evening') || lower.includes('soir') || lower.includes('sera')) return 18 * 60;
+        if (lower.includes('nachmittag') || lower.includes('afternoon')) return 16 * 60;
+        if (lower.includes('mittag')) return 14 * 60;
+        return null;
+    }
+
+    extractAllMentionedDates(lower, ctx) {
+        const parseWeekdayToNextDate = (targetDay) => {
+            const d = new Date(ctx.now);
+            let diff = (targetDay - d.getDay() + 7) % 7;
+            if (diff === 0) diff = 7;
+            d.setDate(d.getDate() + diff);
+            return d.toISOString().split('T')[0];
+        };
+
+        const foundDates = [];
+        const dayKeywords = [
+            { keys: ['montag', 'monday', 'lunes', 'lundi', 'lunedì'], day: 1 },
+            { keys: ['dienstag', 'tuesday', 'martes', 'mardi', 'martedì'], day: 2 },
+            { keys: ['mittwoch', 'wednesday', 'miércoles', 'mercredi', 'mercoledì'], day: 3 },
+            { keys: ['donnerstag', 'thursday', 'jueves', 'jeudi', 'giovedì'], day: 4 },
+            { keys: ['freitag', 'friday', 'viernes', 'vendredi', 'venerdì'], day: 5 },
+            { keys: ['samstag', 'saturday', 'sábado', 'samedi', 'sabato'], day: 6 },
+            { keys: ['sonntag', 'sunday', 'domingo', 'dimanche', 'domenica'], day: 0 }
+        ];
+        dayKeywords.forEach(dk => {
+            if (dk.keys.some(k => lower.includes(k))) {
+                foundDates.push(parseWeekdayToNextDate(dk.day));
+            }
+        });
+        if (lower.includes('heute') || lower.includes('today')) {
+            foundDates.push(ctx.todayISO);
+        }
+        if (lower.includes('morgen') && !lower.includes('morgens')) {
+            const tm = new Date(ctx.now);
+            tm.setDate(tm.getDate() + 1);
+            foundDates.push(tm.toISOString().split('T')[0]);
+        }
+        return Array.from(new Set(foundDates)).sort();
+    }
+
+    buildProposalHtml(proposalId, headerText, proposedTasks, lang) {
+        const rowsHtml = proposedTasks.map(t => `
+            <div class="flex items-center justify-between bg-slate-950/80 border border-slate-700/70 rounded-xl px-3 py-2 text-xs">
+                <div class="min-w-0 pr-2">
+                    <div class="font-bold text-white truncate">${t.title}</div>
+                    <div class="text-[11px] text-cyan-300 font-mono">${t.dueDate} • ${t.startTime}–${t.endTime}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold shrink-0">FREE SLOT</span>
+            </div>
+        `).join('');
+
+        const confirmLabel = { de: 'Bestätigen & Eintragen', en: 'Confirm & Add', es: 'Confirmar y Añadir', fr: 'Confirmer & Ajouter', it: 'Conferma e Aggiungi' }[lang] || 'Bestätigen & Eintragen';
+        const rejectLabel = { de: 'Ablehnen', en: 'Decline', es: 'Rechazar', fr: 'Refuser', it: 'Rifiuta' }[lang] || 'Ablehnen';
+
+        return `
+            <div class="space-y-2.5">
+                <p>${headerText}</p>
+                <div id="proposal-box-${proposalId}" class="p-3 rounded-2xl bg-slate-900/95 border border-cyan-500/40 space-y-2">
+                    <div class="space-y-1.5">${rowsHtml}</div>
+                    <div class="flex items-center space-x-2 pt-1.5">
+                        <button onclick="app.confirmAiProposal('${proposalId}')" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">${confirmLabel}</button>
+                        <button onclick="app.rejectAiProposal('${proposalId}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-200 hover:text-white font-bold text-xs transition">${rejectLabel}</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
     processAiSmartCommand(userText, material) {
         const lower = (userText || '').toLowerCase();
         const lang = this.aiLanguage || this.appLanguage || 'de';
         const ctx = this.getAiDateContext();
         const chatId = this.currentAiChatId;
+        const chat = this.aiChats.find(c => c.id === chatId);
 
-        // Helper to detect subject
         const detectSubject = (txt) => {
             const l = (txt || '').toLowerCase();
             if (l.includes('physik') || l.includes('physics') || l.includes('física') || l.includes('physique') || l.includes('fisica')) return 'Physik';
@@ -3595,43 +3618,51 @@ class FocusQuestApp {
             return null;
         };
 
-        const parseWeekdayToNextDate = (targetDay) => {
-            const d = new Date(ctx.now);
-            let diff = (targetDay - d.getDay() + 7) % 7;
-            if (diff === 0) diff = 7;
-            d.setDate(d.getDate() + diff);
-            return d.toISOString().split('T')[0];
-        };
+        // 0. Conversation Memory: Handle "Ändere das jetzt noch mal bitte..." based on last confirmed plan
+        const isModificationRequest = lower.includes('änder') || lower.includes('verschieb') || lower.includes('change') || lower.includes('modify') || lower.includes('noch mal') || lower.includes('anpassen') || lower.includes('update');
+        if (isModificationRequest && chat && chat.lastConfirmedPlan && !this.aiPlanningState[chatId]) {
+            const prev = chat.lastConfirmedPlan;
+            const mentionedDates = this.extractAllMentionedDates(lower, ctx);
+            const targetDates = mentionedDates.length > 0 ? mentionedDates : prev.targetDates;
+            const newStartMin = this.extractPreferredStartMinutes(lower) ?? prev.preferredStartMin;
+
+            let durationMinutes = prev.durationMinutes || 60;
+            const hourMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(h|std|stunde|stunden|hour|hours|hora|horas|heure|heures|ora|ore)/i);
+            const minMatch = lower.match(/(\d+)\s*(min|minuten|minute|minutes|minuto|minuti)/i);
+            if (hourMatch) durationMinutes = Math.max(30, Math.round(parseFloat(hourMatch[1].replace(',', '.')) * 60));
+            else if (minMatch) durationMinutes = Math.max(20, parseInt(minMatch[1], 10));
+
+            const subject = detectSubject(userText) || prev.subject || 'Lernen';
+            const proposalId = 'prop-' + Date.now();
+            const proposedTasks = targetDates.map((dateISO, idx) => {
+                const freeSlot = this.findNextFreeSlot(dateISO, durationMinutes, newStartMin);
+                return {
+                    title: `${subject} – Lernblock ${idx + 1}`,
+                    description: `Angepasster Lernplan für ${subject} (basierend auf deinem vorherigen bestätigten Plan).`,
+                    dueDate: dateISO,
+                    startTime: freeSlot.startTime,
+                    endTime: freeSlot.endTime,
+                    categoryId: 'cat-work',
+                    imageData: material ? material.data : null
+                };
+            });
+
+            this.pendingAiProposals[proposalId] = {
+                tasks: proposedTasks,
+                subject,
+                durationMinutes,
+                preferredStartMin: newStartMin
+            };
+
+            const headerText = `Klar, ich habe deinen letzten bestätigten Plan für <strong>${subject}</strong> als Basis genommen und die gewünschten Tage/Uhrzeiten angepasst. Bitte bestätige den neuen Vorschlag:`;
+            return this.buildProposalHtml(proposalId, headerText, proposedTasks, lang);
+        }
 
         // 1. If waiting for user's details for a previously requested study plan:
         const pendingPlan = this.aiPlanningState[chatId];
         if (pendingPlan) {
-            const targetDays = [];
-            const dayKeywords = [
-                { keys: ['montag', 'monday', 'lunes', 'lundi', 'lunedì'], day: 1 },
-                { keys: ['dienstag', 'tuesday', 'martes', 'mardi', 'martedì'], day: 2 },
-                { keys: ['mittwoch', 'wednesday', 'miércoles', 'mercredi', 'mercoledì'], day: 3 },
-                { keys: ['donnerstag', 'thursday', 'jueves', 'jeudi', 'giovedì'], day: 4 },
-                { keys: ['freitag', 'friday', 'viernes', 'vendredi', 'venerdì'], day: 5 },
-                { keys: ['samstag', 'saturday', 'sábado', 'samedi', 'sabato'], day: 6 },
-                { keys: ['sonntag', 'sunday', 'domingo', 'dimanche', 'domenica'], day: 0 }
-            ];
-            dayKeywords.forEach(dk => {
-                if (dk.keys.some(k => lower.includes(k))) {
-                    targetDays.push(parseWeekdayToNextDate(dk.day));
-                }
-            });
-            if (lower.includes('heute') || lower.includes('today')) {
-                targetDays.unshift(ctx.todayISO);
-            }
-            if (lower.includes('morgen') || lower.includes('tomorrow')) {
-                const tm = new Date(ctx.now);
-                tm.setDate(tm.getDate() + 1);
-                targetDays.push(tm.toISOString().split('T')[0]);
-            }
+            let uniqueDates = this.extractAllMentionedDates(lower, ctx);
 
-            // Fallback: use days until targetDate from pending plan
-            let uniqueDates = Array.from(new Set(targetDays)).sort();
             if (uniqueDates.length === 0) {
                 const endD = new Date(pendingPlan.targetDate);
                 const curD = new Date(ctx.todayISO);
@@ -3642,22 +3673,14 @@ class FocusQuestApp {
                 if (uniqueDates.length === 0) uniqueDates = [ctx.todayISO];
             }
 
-            // Duration detection (e.g. "2 stunden", "90 min", "1.5h")
             let durationMinutes = 60;
             const hourMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(h|std|stunde|stunden|hour|hours|hora|horas|heure|heures|ora|ore)/i);
             const minMatch = lower.match(/(\d+)\s*(min|minuten|minute|minutes|minuto|minuti)/i);
             if (hourMatch) durationMinutes = Math.max(30, Math.round(parseFloat(hourMatch[1].replace(',', '.')) * 60));
             else if (minMatch) durationMinutes = Math.max(20, parseInt(minMatch[1], 10));
 
-            // Preferred time window detection
-            let preferredStartMin = 16 * 60; // default 16:00
-            if (lower.includes('morgen') || lower.includes('morning') || lower.includes('vormittag')) preferredStartMin = 9 * 60;
-            else if (lower.includes('mittag') || lower.includes('afternoon') || lower.includes('nachmittag')) preferredStartMin = 14 * 60;
-            else if (lower.includes('abend') || lower.includes('evening') || lower.includes('soir') || lower.includes('sera')) preferredStartMin = 18 * 60;
-            const explicitTime = lower.match(/(\d{1,2}):(\d{2})/);
-            if (explicitTime) {
-                preferredStartMin = parseInt(explicitTime[1], 10) * 60 + parseInt(explicitTime[2], 10);
-            }
+            // Strictly honor explicit time (e.g. "ab 16:00 nachmittags" -> 16:00, NOT 14:00)
+            const preferredStartMin = this.extractPreferredStartMinutes(lower) ?? (16 * 60);
 
             const subject = pendingPlan.subject || 'Lernen';
             const proposalId = 'prop-' + Date.now();
@@ -3675,41 +3698,22 @@ class FocusQuestApp {
             });
 
             delete this.aiPlanningState[chatId];
-            this.pendingAiProposals[proposalId] = { tasks: proposedTasks };
+            this.pendingAiProposals[proposalId] = {
+                tasks: proposedTasks,
+                subject,
+                durationMinutes,
+                preferredStartMin
+            };
 
             const headerText = {
-                de: `Perfekt! Ich habe deine Angaben und <strong>deine bestehenden Termine im Weekly Planner</strong> geprüft, damit es keine Zeitkonflikte gibt. Bitte bestätige diesen Vorschlag für <strong>${subject}</strong>:`,
-                en: `Perfect! I checked your preferences and <strong>existing Weekly Planner entries</strong> to avoid any time conflicts. Please confirm this schedule for <strong>${subject}</strong>:`,
-                es: `¡Perfecto! Revisé tus preferencias y <strong>tus tareas existentes en el planificador</strong> para evitar conflictos. Confirma este plan para <strong>${subject}</strong>:`,
-                fr: `Parfait ! J'ai vérifié tes préférences et <strong>tes tâches existantes</strong> pour éviter tout conflit horaire. Confirme ce planning pour <strong>${subject}</strong> :`,
-                it: `Perfetto! Ho controllato le tue preferenze e <strong>gli impegni già presenti nel Planner</strong> per evitare conflitti. Conferma questo piano per <strong>${subject}</strong>:`
+                de: `Perfekt! Ich habe <strong>alle genannten Tage (${uniqueDates.length})</strong> und deine gewünschte Startzeit berücksichtigt sowie <strong>deine bestehenden Termine im Weekly Planner</strong> geprüft. Bitte bestätige diesen Vorschlag für <strong>${subject}</strong>:`,
+                en: `Perfect! I included <strong>all mentioned days (${uniqueDates.length})</strong>, respected your requested start time, and checked <strong>existing Weekly Planner entries</strong>. Please confirm this schedule for <strong>${subject}</strong>:`,
+                es: `¡Perfecto! Incluí <strong>todos los días indicados (${uniqueDates.length})</strong>, respeté la hora indicada y revisé tu planificador. Confirma este plan para <strong>${subject}</strong>:`,
+                fr: `Parfait ! J'ai inclus <strong>tous les jours mentionnés (${uniqueDates.length})</strong> et respecté l'heure demandée. Confirme ce planning pour <strong>${subject}</strong> :`,
+                it: `Perfetto! Ho incluso <strong>tutti i giorni indicati (${uniqueDates.length})</strong> e rispettato l'orario richiesto. Conferma questo piano per <strong>${subject}</strong>:`
             }[lang] || `Perfekt! Bitte bestätige diesen konfliktfreien Vorschlag für <strong>${subject}</strong>:`;
 
-            const rowsHtml = proposedTasks.map(t => `
-                <div class="flex items-center justify-between bg-slate-950/80 border border-slate-700/70 rounded-xl px-3 py-2 text-xs">
-                    <div class="min-w-0 pr-2">
-                        <div class="font-bold text-white truncate">${t.title}</div>
-                        <div class="text-[11px] text-cyan-300 font-mono">${t.dueDate} • ${t.startTime}–${t.endTime}</div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold shrink-0">FREE SLOT</span>
-                </div>
-            `).join('');
-
-            const confirmLabel = { de: 'Bestätigen & Eintragen', en: 'Confirm & Add', es: 'Confirmar y Añadir', fr: 'Confirmer & Ajouter', it: 'Conferma e Aggiungi' }[lang] || 'Bestätigen & Eintragen';
-            const rejectLabel = { de: 'Ablehnen', en: 'Decline', es: 'Rechazar', fr: 'Refuser', it: 'Rifiuta' }[lang] || 'Ablehnen';
-
-            return `
-                <div class="space-y-2.5">
-                    <p>${headerText}</p>
-                    <div id="proposal-box-${proposalId}" class="p-3 rounded-2xl bg-slate-900/95 border border-cyan-500/40 space-y-2">
-                        <div class="space-y-1.5">${rowsHtml}</div>
-                        <div class="flex items-center space-x-2 pt-1.5">
-                            <button onclick="app.confirmAiProposal('${proposalId}')" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">${confirmLabel}</button>
-                            <button onclick="app.rejectAiProposal('${proposalId}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-200 hover:text-white font-bold text-xs transition">${rejectLabel}</button>
-                        </div>
-                    </div>
-                </div>
-            `;
+            return this.buildProposalHtml(proposalId, headerText, proposedTasks, lang);
         }
 
         // 2. Detect new planning request -> ask targeted follow-up questions first!
@@ -3725,6 +3729,13 @@ class FocusQuestApp {
         );
 
         if (isPlanningRequest) {
+            const parseWeekdayToNextDate = (targetDay) => {
+                const d = new Date(ctx.now);
+                let diff = (targetDay - d.getDay() + 7) % 7;
+                if (diff === 0) diff = 7;
+                d.setDate(d.getDate() + diff);
+                return d.toISOString().split('T')[0];
+            };
             let targetDate = ctx.todayISO;
             if (lower.includes('freitag') || lower.includes('friday')) targetDate = parseWeekdayToNextDate(5);
             else if (lower.includes('montag') || lower.includes('monday')) targetDate = parseWeekdayToNextDate(1);
@@ -3740,13 +3751,13 @@ class FocusQuestApp {
 
             const questions = {
                 de: `Gerne helfe ich dir bei der Planung für <strong>${subject}</strong> (Zieltermin: <strong>${targetDate}</strong>)! Bevor ich deinen Plan konfliktfrei in deinen Weekly Planner einpasse, sag mir bitte kurz:<br>
-                1. <strong>An welchen Tagen</strong> kannst du lernen? (z. B. heute, Mittwoch, Donnerstag)<br>
+                1. <strong>An welchen Tagen</strong> kannst du lernen? (z. B. Donnerstag, Samstag, Sonntag)<br>
                 2. <strong>Wie viel Zeit</strong> pro Tag hast du dafür? (z. B. 1 Stunde, 90 Minuten)<br>
-                3. <strong>Welche Tageszeit / Uhrzeit</strong> passt dir am besten? (z. B. nachmittags, ab 16:00)`,
+                3. <strong>Welche Uhrzeit</strong> passt dir am besten? (z. B. ab 16:00)`,
                 en: `I'd love to help you plan for <strong>${subject}</strong> (target: <strong>${targetDate}</strong>)! Before I fit it around your existing Weekly Planner tasks, please tell me:<br>
-                1. <strong>Which days</strong> can you study? (e.g., today, Wednesday, Thursday)<br>
+                1. <strong>Which days</strong> can you study? (e.g., Thursday, Saturday, Sunday)<br>
                 2. <strong>How much time</strong> per day is available? (e.g., 1 hour, 90 min)<br>
-                3. <strong>Which time of day</strong> works best? (e.g., afternoon, 16:00)`,
+                3. <strong>Which time</strong> works best? (e.g., from 16:00)`,
                 es: `¡Con gusto te ayudo a planificar <strong>${subject}</strong> (fecha objetivo: <strong>${targetDate}</strong>)! Antes de ajustarlo a tu planificador sin conflictos, dime:<br>
                 1. <strong>¿Qué días</strong> puedes estudiar?<br>
                 2. <strong>¿Cuánto tiempo</strong> por día tienes disponible?<br>
@@ -3754,21 +3765,22 @@ class FocusQuestApp {
                 fr: `Je t'aide volontiers à planifier <strong>${subject}</strong> (objectif : <strong>${targetDate}</strong>) ! Avant d'adapter le planning à tes tâches existantes, dis-moi :<br>
                 1. <strong>Quels jours</strong> peux-tu réviser ?<br>
                 2. <strong>Combien de temps</strong> par jour ?<br>
-                3. <strong>À quel moment de la journée</strong> ?`,
+                3. <strong>À quelle heure</strong> ?`,
                 it: `Ti aiuto volentieri a pianificare <strong>${subject}</strong> (obiettivo: <strong>${targetDate}</strong>)! Prima di adattarlo agli impegni già presenti nel Planner, dimmi:<br>
                 1. <strong>In quali giorni</strong> puoi studiare?<br>
                 2. <strong>Quanto tempo</strong> hai al giorno?<br>
-                3. <strong>Quale fascia oraria</strong> preferisci?`
+                3. <strong>Quale orario</strong> preferisci?`
             };
             return questions[lang] || questions.de;
         }
 
-        // 3. Explicit multi-date override button still creates direct conflict-free preview
+        // 3. Explicit multi-date override button creates direct conflict-free preview
         if (multiDatesMatch) {
             const targetDates = multiDatesMatch[1].split(',').map(s => s.trim()).filter(Boolean);
+            const preferredStartMin = this.extractPreferredStartMinutes(lower) ?? (16 * 60);
             const proposalId = 'prop-' + Date.now();
             const proposedTasks = targetDates.map((dateISO, idx) => {
-                const slot = this.findNextFreeSlot(dateISO, 60, 16 * 60);
+                const slot = this.findNextFreeSlot(dateISO, 60, preferredStartMin);
                 return {
                     title: `${subject} – Einheit ${idx + 1}`,
                     description: material ? `Basierend auf: ${material.name}` : `Geplante Session für ${subject}.`,
@@ -3779,28 +3791,8 @@ class FocusQuestApp {
                     imageData: material ? material.data : null
                 };
             });
-            this.pendingAiProposals[proposalId] = { tasks: proposedTasks };
-            const rowsHtml = proposedTasks.map(t => `
-                <div class="flex items-center justify-between bg-slate-950/80 border border-slate-700/70 rounded-xl px-3 py-2 text-xs">
-                    <div class="min-w-0 pr-2">
-                        <div class="font-bold text-white truncate">${t.title}</div>
-                        <div class="text-[11px] text-cyan-300 font-mono">${t.dueDate} • ${t.startTime}–${t.endTime}</div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold shrink-0">PREVIEW</span>
-                </div>
-            `).join('');
-            return `
-                <div class="space-y-2.5">
-                    <p>Ich habe freie Slots für deine gewählten Tage gefunden:</p>
-                    <div id="proposal-box-${proposalId}" class="p-3 rounded-2xl bg-slate-900/95 border border-cyan-500/40 space-y-2">
-                        <div class="space-y-1.5">${rowsHtml}</div>
-                        <div class="flex items-center space-x-2 pt-1.5">
-                            <button onclick="app.confirmAiProposal('${proposalId}')" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">Bestätigen &amp; Eintragen</button>
-                            <button onclick="app.rejectAiProposal('${proposalId}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-200 hover:text-white font-bold text-xs transition">Ablehnen</button>
-                        </div>
-                    </div>
-                </div>
-            `;
+            this.pendingAiProposals[proposalId] = { tasks: proposedTasks, subject, durationMinutes: 60, preferredStartMin };
+            return this.buildProposalHtml(proposalId, 'Ich habe freie Slots für alle gewählten Tage gefunden:', proposedTasks, lang);
         }
 
         const isExplain = lower.includes('erklär') || lower.includes('explain') || lower.includes('was ist') || lower.includes('what is') || lower.includes('wie ') || lower.includes('how ');
@@ -4164,73 +4156,62 @@ class FocusQuestApp {
     }
 
     finalizeMysteryBoxReward() {
-        if (!this.boxSession) return;
         const finalStage = this.boxSession.stages[this.boxSession.stageIndex] || 'Basic';
-        const isSpecial = this.boxSession.boxKind === 'special';
+        let rewardName = '';
+        let rewardIcon = '🎁';
 
-        const rankPoolByStage = {
-            'Basic': ['rank-bronze', 'rank-silver'],
-            'Super': ['rank-silver', 'rank-gold', 'rank-diamond'],
-            'Legendary': ['rank-diamond', 'rank-mystic', 'rank-legendary'],
-            'Ultra': ['rank-legendary', 'rank-master', 'rank-pro']
-        };
+        if (!this.user.inventory) this.user.inventory = [];
 
-        const petPoolByStage = {
-            'Basic': PET_CATALOGUE.filter(p => p.cost <= 35),
-            'Super': PET_CATALOGUE.filter(p => p.cost > 20 && p.cost <= 75),
-            'Legendary': PET_CATALOGUE.filter(p => p.cost >= 65 && p.cost <= 120),
-            'Ultra': PET_CATALOGUE.filter(p => p.cost >= 120)
-        };
-
-        const themePool = SHOP_ITEMS.filter(i => i.type === 'theme' && i.cost > 0);
-        const candidates = [];
-
-        const rankIds = rankPoolByStage[finalStage] || ['rank-silver'];
-        rankIds.forEach(rid => {
-            const found = SHOP_ITEMS.find(i => i.id === rid);
-            if (found) candidates.push(found);
-        });
-
-        const stagePets = petPoolByStage[finalStage] || PET_CATALOGUE;
-        stagePets.forEach(p => candidates.push(p));
-
-        if (finalStage === 'Legendary' || finalStage === 'Ultra' || isSpecial) {
-            themePool.forEach(th => candidates.push(th));
-        }
-
-        const unowned = candidates.filter(c => !(this.user.inventory || []).includes(c.id));
-        const pool = unowned.length > 0 ? unowned : candidates;
-        const picked = pool[Math.floor(Math.random() * pool.length)];
-
-        let rewardLabel = 'Bonus Coins';
-        let rewardIcon = '🪙';
-
-        if (picked) {
-            if (!this.user.inventory) this.user.inventory = [];
-            if (!this.user.inventory.includes(picked.id)) {
-                this.user.inventory.push(picked.id);
-                rewardLabel = picked.name;
-                rewardIcon = picked.type === 'badge' ? '🛡️' : (picked.icon || '🎨');
+        if (finalStage === 'Ultra') {
+            const unownedMythic = SHOP_ITEMS.filter(i => (i.type === 'pet' || i.type === 'badge') && i.cost >= 100 && !this.user.inventory.includes(i.id));
+            if (unownedMythic.length > 0 && Math.random() < 0.7) {
+                const prize = unownedMythic[Math.floor(Math.random() * unownedMythic.length)];
+                this.user.inventory.push(prize.id);
+                rewardName = `${prize.name} (Ultra!)`;
+                rewardIcon = prize.type === 'pet' ? prize.icon : '👑';
             } else {
-                const bonus = finalStage === 'Ultra' ? 50 : (finalStage === 'Legendary' ? 30 : (finalStage === 'Super' ? 15 : 10));
-                this.user.points += bonus;
-                rewardLabel = `${picked.name} (+${bonus} Bonus Coins)`;
-                rewardIcon = picked.type === 'badge' ? '🛡️' : (picked.icon || '🪙');
+                this.user.points += 150;
+                rewardName = `150 Coins Jackpot (Ultra!)`;
+                rewardIcon = '💎';
+            }
+        } else if (finalStage === 'Legendary') {
+            const unowned = SHOP_ITEMS.filter(i => (i.type === 'pet' || i.type === 'theme') && i.cost >= 45 && !this.user.inventory.includes(i.id));
+            if (unowned.length > 0 && Math.random() < 0.65) {
+                const prize = unowned[Math.floor(Math.random() * unowned.length)];
+                this.user.inventory.push(prize.id);
+                rewardName = `${prize.name} (Legendary!)`;
+                rewardIcon = prize.type === 'pet' ? prize.icon : '🎨';
+            } else {
+                this.user.points += 75;
+                rewardName = `75 Bonus Coins (Legendary!)`;
+                rewardIcon = '🏆';
+            }
+        } else if (finalStage === 'Super') {
+            if (Math.random() < 0.4) {
+                this.user.streakFreezes = (this.user.streakFreezes || 0) + 1;
+                rewardName = `Streak Freeze Shield (Super!)`;
+                rewardIcon = '🧊';
+            } else {
+                this.user.points += 35;
+                rewardName = `35 Coins (Super!)`;
+                rewardIcon = '🪙';
             }
         } else {
             this.user.points += 15;
-            rewardLabel = '+15 Coins';
+            rewardName = `15 Coins (Basic)`;
+            rewardIcon = '💰';
         }
 
         this.user.stateVersion = (this.user.stateVersion || 1) + 1;
+        this.calculateLevelProgress();
         this.saveLocalStorage();
         this.render();
         this.renderShop();
 
         document.getElementById('boxTapStage').classList.add('hidden');
         document.getElementById('boxRewardStage').classList.remove('hidden');
+        document.getElementById('lootBoxItemName').textContent = rewardName;
         document.getElementById('lootBoxRewardIcon').textContent = rewardIcon;
-        document.getElementById('lootBoxItemName').textContent = `${rewardLabel} (${finalStage})`;
     }
 
     equipShopItem(itemId) {
@@ -4239,18 +4220,12 @@ class FocusQuestApp {
 
         if (item.type === 'theme') {
             this.user.activeTheme = item.themeClass;
-        } else if (item.type === 'badge') {
-            if (item.rankTier) {
-                this.user.activeRank = {
-                    tier: item.rankTier,
-                    cssClass: item.cssClass,
-                    icon: item.icon
-                };
-            }
         } else if (item.type === 'pet') {
-            this.user.activePet = item.icon || '🐱';
+            this.user.activePet = item.icon;
             this.user.activePetId = item.id;
-            this.user.activeSeasonClass = item.seasonClass || '';
+            this.user.activeSeasonClass = '';
+        } else if (item.type === 'badge') {
+            this.user.activeRank = { tier: item.rankTier, cssClass: item.cssClass, icon: item.icon };
         }
 
         this.user.stateVersion = (this.user.stateVersion || 1) + 1;
@@ -4260,86 +4235,97 @@ class FocusQuestApp {
         this.renderShop();
     }
 
+    /* =========================================
+       ISOLATED CREATOR MODE & SYNC CODE SWITCHING
+       ========================================= */
+
+    copySyncCode() {
+        if (this.isCreatorMode()) {
+            this.showMotivationalToast("Spezial-Code kann nicht kopiert werden.");
+            return;
+        }
+        const codeInput = document.getElementById('syncCodeDisplay');
+        codeInput.select();
+        document.execCommand('copy');
+        this.showMotivationalToast('Sync code copied to clipboard!');
+    }
+
+    exitCreatorMode() {
+        const fallbackCode = this.previousRegularSyncCode || localStorage.getItem('focusquest_regular_sync_code') || this.generateSyncCode();
+        this.switchToWorkspaceCode(fallbackCode, false);
+        this.showMotivationalToast("Zurück in deiner regulären Version! Alles blieb unverändert.");
+    }
+
+    switchToWorkspaceCode(newCode, showSecretToast = true) {
+        // Save current workspace cleanly BEFORE switching
+        this.saveLocalStorage(!this.isCreatorMode());
+
+        // Detach previous Firebase listener completely so nothing leaks across workspaces
+        if (this.dbRef) {
+            this.dbRef.off();
+            this.dbRef = null;
+        }
+
+        this.syncCode = newCode;
+        localStorage.setItem('focusquest_sync_code', this.syncCode);
+
+        // Load isolated workspace data
+        this.loadLocalStorage();
+        this.connectFirebaseSync();
+        this.render();
+
+        if (showSecretToast) {
+            if (this.isCreatorMode()) {
+                this.showMotivationalToast("🔒 Isolierter Creator-Modus aktiviert! Änderungen hier berühren deine reguläre Version nicht.");
+            } else {
+                this.showMotivationalToast("Connected to sync code: " + this.syncCode);
+            }
+        }
+    }
+
+    applySyncCodeInput() {
+        const inputEl = document.getElementById('syncCodeDisplay');
+        const newCode = (inputEl.value || '').trim().toUpperCase();
+        if (!newCode) return;
+
+        // If entering secret creator mode, keep regular sync code safely stored & clear visible input
+        if (newCode === CREATOR_WORKSPACE_KEY) {
+            if (!this.isCreatorMode()) {
+                this.previousRegularSyncCode = this.syncCode;
+                localStorage.setItem('focusquest_regular_sync_code', this.syncCode);
+            }
+            inputEl.value = '';
+            this.switchToWorkspaceCode(CREATOR_WORKSPACE_KEY, true);
+            return;
+        }
+
+        this.switchToWorkspaceCode(newCode, true);
+    }
+
+    createNewSyncCodePrompt() {
+        this.confirmDelete('Start fresh with a new empty Sync Code?', () => {
+            const newCode = this.generateSyncCode();
+            this.switchToWorkspaceCode(newCode, false);
+            this.showMotivationalToast(`Fresh workspace created: ${newCode}`);
+        });
+    }
+
     toggleAudio(enabled) {
         this.audioEnabled = enabled;
         localStorage.setItem('focusquest_audio', enabled);
     }
 
-    copySyncCode() {
-        const input = document.getElementById('syncCodeDisplay');
-        if (input) {
-            input.select();
-            document.execCommand('copy');
-            const textElem = document.getElementById('cloudStatusText');
-            if (textElem) textElem.textContent = 'Code copied!';
-            setTimeout(() => this.updateSyncBadge(true, 'Synced'), 2000);
-        }
-    }
-
-    activateCreatorCode() {
-        this.user.points = Math.max(this.user.points || 0, 1000000);
-        this.user.stateVersion = (this.user.stateVersion || 1) + 1;
-        this.calculateLevelProgress();
-        this.saveLocalStorage();
-        this.render();
-        this.showMotivationalToast("🎉 Creator Code FQCREATOR2026 activated! +1,000,000 Coins unlocked!");
-    }
-
-    applySyncCodeInput() {
-        const input = document.getElementById('syncCodeDisplay');
-        if (!input || !input.value.trim()) return;
-        const entered = input.value.trim();
-
-        if (entered.toUpperCase() === 'FQCREATOR2026') {
-            this.activateCreatorCode();
-            return;
-        }
-
-        if (entered === this.syncCode) return;
-        
-        this.syncCode = entered;
-        localStorage.setItem('focusquest_sync_code', this.syncCode);
-        
-        this.loadLocalStorage();
-        this.connectFirebaseSync();
-        this.render();
-        this.showMotivationalToast(`Switched to Sync Code: ${this.syncCode}`);
-    }
-
-    createNewSyncCodePrompt() {
-        const newCodeInput = prompt("Enter a workspace name/code:", "FQ-" + Math.random().toString(36).substring(2, 7).toUpperCase());
-        if (!newCodeInput) return;
-        const sanitized = newCodeInput.trim();
-        if (!sanitized) return;
-
-        if (sanitized.toUpperCase() === 'FQCREATOR2026') {
-            this.activateCreatorCode();
-            return;
-        }
-
-        this.syncCode = sanitized;
-        localStorage.setItem('focusquest_sync_code', this.syncCode);
-        
-        const input = document.getElementById('syncCodeDisplay');
-        if (input) input.value = this.syncCode;
-
-        this.loadLocalStorage();
-        this.connectFirebaseSync();
-        this.render();
-        this.showMotivationalToast(`New workspace created: ${this.syncCode}`);
-    }
-
     renderDebugSummary() {
-        const uncompletedToday = this.tasks.filter(t => this.isTaskScheduledForToday(t) && !this.isTaskCompletedOnDate(t, this.getTodayISO()) && !this.isTaskMissedOnDate(t, this.getTodayISO()));
-        const container = document.getElementById('debugUncompletedSummary');
-        if (container) {
-            if (uncompletedToday.length === 0) {
-                container.textContent = 'No uncompleted tasks for today.';
-            } else {
-                container.innerHTML = `<strong>${uncompletedToday.length}</strong> uncompleted task(s) (-${uncompletedToday.length * 2} pts penalty):<br>` +
-                    uncompletedToday.map(t => `• ${t.title}`).join('<br>');
-            }
-        }
+        const summaryElem = document.getElementById('debugUncompletedSummary');
+        const todayStr = this.getTodayISO();
+        const uncompletedToday = this.tasks.filter(t => this.isTaskScheduledForToday(t) && !this.isTaskCompletedOnDate(t, todayStr) && !this.isTaskMissedOnDate(t, todayStr) && t.frequencyType !== 'undated');
+        const completedToday = this.tasks.filter(t => this.isTaskCompletedOnDate(t, todayStr));
+        const penalty = uncompletedToday.length * 2;
+        summaryElem.innerHTML = `
+            Target date: ${todayStr}<br>
+            Uncompleted today tasks: <span class="text-rose-400 font-bold">${uncompletedToday.length}</span> (Penalty: <span class="text-rose-400 font-bold">-${penalty} pts</span>)<br>
+            Completed today tasks: <span class="text-emerald-400 font-bold">${completedToday.length}</span> (7+ gives +2 bonus!)
+        `;
     }
 
     triggerMidnightSettlement() {
@@ -4347,229 +4333,309 @@ class FocusQuestApp {
         this.closeModal('debugModal');
     }
 
-    zoomIntoDay(dateISO) {
+    changePlannerWeek(delta) {
+        this.plannerWeekOffset += delta;
+        this.renderWeeklyPlanner();
+    }
+
+    openDayZoomView(dateISO) {
         this.zoomedDayISO = dateISO;
-        this.renderPlanner();
+        this.renderWeeklyPlanner();
     }
 
     exitDayZoomView() {
         this.zoomedDayISO = null;
-        this.renderPlanner();
-    }
-
-    changePlannerWeek(direction) {
-        this.plannerWeekOffset += direction;
-        this.renderPlanner();
+        this.renderWeeklyPlanner();
     }
 
     render() {
-        this.renderSidebarInfo();
-        this.renderCategoryList();
-        this.renderHeaderTitle();
-        this.renderTodayBanner();
-
-        const aiContainer = document.getElementById('aiAssistantContainer');
-        const plannerContainer = document.getElementById('weeklyPlannerContainer');
-        const filtersSection = document.getElementById('filtersAndSearchSection');
-        const taskContainer = document.getElementById('taskContainer');
-        const filterBar = document.getElementById('activeCategoryFilterBar');
-
-        if (this.currentView === 'aiAssistant') {
-            aiContainer.classList.remove('hidden');
-            plannerContainer.classList.add('hidden');
-            filtersSection.classList.add('hidden');
-            taskContainer.classList.add('hidden');
-            filterBar.classList.add('hidden');
-            this.renderAiAssistant();
-        } else if (this.currentView === 'planner') {
-            aiContainer.classList.add('hidden');
-            plannerContainer.classList.remove('hidden');
-            filtersSection.classList.add('hidden');
-            taskContainer.classList.add('hidden');
-            filterBar.classList.add('hidden');
-            this.renderPlanner();
-        } else {
-            aiContainer.classList.add('hidden');
-            plannerContainer.classList.add('hidden');
-            filtersSection.classList.remove('hidden');
-            taskContainer.classList.remove('hidden');
-            this.renderTaskList();
-        }
-
-        this.updateNavigationBadges();
+        this.renderSidebarStats();
+        this.renderCategoryNav();
+        this.renderMainViewContent();
     }
 
-    getFlameColorsForStreak(streak) {
-        if (!streak || streak <= 0) {
-            return { outer: '#64748b', inner: '#94a3b8', textClass: 'text-slate-400' };
-        }
-        const capped = Math.min(500, streak);
-        const step = Math.floor(capped / 50);
-        const t = step / 10;
-
-        const outerR = Math.round(255 + (220 - 255) * t);
-        const outerG = Math.round(150 + (38 - 150) * t);
-        const outerB = Math.round(0 + (38 - 0) * t);
-
-        const innerR = Math.round(255 + (255 - 255) * t);
-        const innerG = Math.round(224 + (153 - 224) * t);
-        const innerB = Math.round(51 + (0 - 51) * t);
-
-        return {
-            outer: `rgb(${outerR}, ${outerG}, ${outerB})`,
-            inner: `rgb(${innerR}, ${innerG}, ${innerB})`,
-            textClass: 'text-amber-300'
-        };
-    }
-
-    renderSidebarInfo() {
+    renderSidebarStats() {
         this.calculateLevelProgress();
-        document.getElementById('userLevelDisplay').textContent = this.user.level;
         document.getElementById('userPointsDisplay').textContent = this.user.points;
-        document.getElementById('userRankTitle').textContent = this.user.activeTitle || 'Procrastinator';
-
-        const activePet = this.user.activePet || '🐱';
-        document.getElementById('sidebarPetDisplay').textContent = activePet;
-        document.getElementById('mobileActivePetIcon').textContent = activePet;
-
+        document.getElementById('userLevelDisplay').textContent = this.user.level;
+        document.getElementById('userRankTitle').textContent = this.user.activeTitle || 'Focus Warrior';
+        
         const streakVal = this.user.currentStreak || 0;
-        const streakCountElem = document.getElementById('sidebarStreakCount');
+        const streakCountEl = document.getElementById('sidebarStreakCount');
         const flameOuter = document.getElementById('flameOuterPath');
         const flameInner = document.getElementById('flameInnerPath');
-        if (streakCountElem && flameOuter && flameInner) {
-            const colors = this.getFlameColorsForStreak(streakVal);
-            streakCountElem.textContent = streakVal;
-            streakCountElem.className = `text-sm font-black leading-none tabular-nums ${colors.textClass}`;
-            flameOuter.setAttribute('fill', colors.outer);
-            flameInner.setAttribute('fill', colors.inner);
-        }
+        const flameWrapper = document.getElementById('sidebarFlameWrapper');
 
-        const rankBadge = document.getElementById('userRankBadge');
-        const rankLabel = document.getElementById('userRankTierLabel');
-        const rankLevelNum = document.getElementById('userRankLevelNum');
-        const rankIcon = document.getElementById('rankBadgeIcon');
-        const activeRank = this.user.activeRank || { tier: 'Bronze', cssClass: 'rank-bronze', icon: 'fa-shield-halved' };
+        if (streakCountEl) streakCountEl.textContent = streakVal;
+
+        if (flameOuter && flameInner) {
+            if (streakVal > 0) {
+                flameOuter.setAttribute('fill', '#f97316');
+                flameInner.setAttribute('fill', '#facc15');
+                if (streakCountEl) {
+                    streakCountEl.className = 'text-sm font-black text-amber-400 leading-none tabular-nums';
+                }
+                if (flameWrapper) {
+                    flameWrapper.className = 'flex items-center space-x-1 px-2 py-0.5 rounded-xl bg-orange-950/60 border border-orange-500/40 shrink-0 shadow-sm shadow-orange-500/20';
+                }
+            } else {
+                flameOuter.setAttribute('fill', '#64748b');
+                flameInner.setAttribute('fill', '#94a3b8');
+                if (streakCountEl) {
+                    streakCountEl.className = 'text-sm font-black text-slate-400 leading-none tabular-nums';
+                }
+                if (flameWrapper) {
+                    flameWrapper.className = 'flex items-center space-x-1 px-2 py-0.5 rounded-xl bg-slate-950/70 border border-slate-700/70 shrink-0';
+                }
+            }
+        }
         
-        if (rankBadge && rankLabel) {
-            rankBadge.className = `${activeRank.cssClass} px-2.5 py-1 rounded-xl font-black text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md shrink-0`;
-            rankLabel.textContent = activeRank.tier;
-            if (rankLevelNum) rankLevelNum.textContent = this.user.level;
-            if (rankIcon) rankIcon.className = `fa-solid ${activeRank.icon || 'fa-shield-halved'} text-xs`;
+        const activePet = this.user.activePet || '🐱';
+        const desktopPet = document.getElementById('sidebarPetDisplay');
+        const mobilePet = document.getElementById('mobileActivePetIcon');
+        if (desktopPet) desktopPet.textContent = activePet;
+        if (mobilePet) mobilePet.textContent = activePet;
+
+        const badge = document.getElementById('userRankBadge');
+        if (badge && this.user.activeRank) {
+            badge.className = `${this.user.activeRank.cssClass} px-2.5 py-1 rounded-xl font-black text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md shrink-0`;
+            document.getElementById('userRankTierLabel').textContent = this.user.activeRank.tier;
+            document.getElementById('rankBadgeIcon').className = `fa-solid ${this.user.activeRank.icon || 'fa-shield-halved'} text-xs`;
+            document.getElementById('userRankLevelNum').textContent = this.user.level;
         }
 
         const thresh = this.getLevelThresholds(this.user.level);
-        const currentInLevel = Math.max(0, this.user.points - thresh.start);
-        const percent = Math.min(100, Math.max(0, (currentInLevel / thresh.range) * 100));
+        const ptsInLevel = this.user.points - thresh.start;
+        const pct = Math.min(100, Math.max(0, (ptsInLevel / thresh.range) * 100));
 
-        document.getElementById('levelProgressBar').style.width = `${percent}%`;
-        document.getElementById('progressText').textContent = `${currentInLevel} / ${thresh.range} pts to Level ${this.user.level + 1}`;
+        document.getElementById('levelProgressBar').style.width = `${pct}%`;
+        document.getElementById('progressText').textContent = `${ptsInLevel} / ${thresh.range} pts to Level ${this.user.level + 1}`;
+
+        const todayTasks = this.tasks.filter(t => this.isTaskScheduledForToday(t));
+        const plannedTasks = this.tasks.filter(t => t.frequencyType !== 'undated');
+        const favTasks = this.tasks.filter(t => t.favorite);
+
+        document.getElementById('todayCountBadge').textContent = todayTasks.length;
+        document.getElementById('plannerCountBadge').textContent = plannedTasks.length;
+        document.getElementById('allCountBadge').textContent = this.tasks.length;
+        document.getElementById('favoritesCountBadge').textContent = favTasks.length;
+        document.getElementById('achievementsCountBadge').textContent = `${(this.user.unlockedAchievements || []).length}/${GENERATED_ACHIEVEMENTS.length}`;
+
+        const todayStr = this.getTodayISO();
+        const completedToday = todayTasks.filter(t => this.isTaskCompletedOnDate(t, todayStr)).length;
+        const compPct = todayTasks.length ? Math.round((completedToday / todayTasks.length) * 100) : 0;
+
+        document.getElementById('completedTodayCount').textContent = completedToday;
+        document.getElementById('totalTodayCount').textContent = todayTasks.length;
+        document.getElementById('todayCompletionPercent').textContent = `${compPct}%`;
     }
 
-    renderCategoryList() {
+    renderCategoryNav() {
         const container = document.getElementById('categoryListContainer');
         if (!container) return;
 
-        container.innerHTML = this.categories.map((cat, index) => {
-            const isSelected = this.currentView === cat.id || this.activeCategoryFilter === cat.id;
-            const catTaskCount = this.tasks.filter(t => t.categoryId === cat.id && !this.isTaskCompletedOnDate(t, this.getTodayISO())).length;
+        container.innerHTML = this.categories.map((cat, idx) => `
+            <div onclick="app.filterByCategory('${cat.id}')" class="group w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-sm transition cursor-pointer ${this.activeCategoryFilter === cat.id ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'}">
+                <div class="flex items-center space-x-3 truncate mr-2">
+                    <div class="w-6 h-6 rounded-lg flex items-center justify-center text-white text-[10px] shrink-0" style="background-color: ${cat.color}">
+                        <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+                    </div>
+                    <span class="truncate font-medium">${cat.name}</span>
+                </div>
+                <div class="flex items-center space-x-0.5 shrink-0">
+                    ${idx > 0 ? `<button onclick="app.moveCategory('${cat.id}', -1, event)" class="p-1 text-slate-500 hover:text-white" title="Move Up"><i class="fa-solid fa-chevron-up text-[9px]"></i></button>` : ''}
+                    ${idx < this.categories.length - 1 ? `<button onclick="app.moveCategory('${cat.id}', 1, event)" class="p-1 text-slate-500 hover:text-white" title="Move Down"><i class="fa-solid fa-chevron-down text-[9px]"></i></button>` : ''}
+                    <button onclick="app.openCategoryModal('${cat.id}'); event.stopPropagation();" class="p-1 text-slate-500 hover:text-indigo-400" title="Edit Category"><i class="fa-solid fa-pen text-[9px]"></i></button>
+                    <button onclick="app.deleteCategory('${cat.id}', event)" class="p-1 text-slate-500 hover:text-rose-400" title="Delete Category"><i class="fa-solid fa-trash-can text-[9px]"></i></button>
+                </div>
+            </div>
+        `).join('');
+    }
 
-            return `
-                <div onclick="app.filterByCategory('${cat.id}')" class="group flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${isSelected ? 'bg-slate-800 text-white border border-indigo-500/30' : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'}">
-                    <div class="flex items-center space-x-3 min-w-0">
-                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${cat.color}"></span>
-                        <span class="truncate">${cat.name}</span>
+    renderMainViewContent() {
+        const todayBanner = document.getElementById('todayProgressBanner');
+        const plannerContainer = document.getElementById('weeklyPlannerContainer');
+        const aiContainer = document.getElementById('aiAssistantContainer');
+        const filtersSec = document.getElementById('filtersAndSearchSection');
+        const taskContainer = document.getElementById('taskContainer');
+        const headerBar = document.getElementById('mainHeaderBar');
+        const titleElem = document.getElementById('currentViewTitle');
+        const subtitleElem = document.getElementById('currentViewSubtitle');
+        const catFilterBar = document.getElementById('activeCategoryFilterBar');
+
+        todayBanner.classList.add('hidden');
+        plannerContainer.classList.add('hidden');
+        aiContainer.classList.add('hidden');
+        filtersSec.classList.add('hidden');
+        taskContainer.classList.add('hidden');
+        headerBar.classList.remove('hidden');
+
+        if (this.activeCategoryFilter) {
+            const cat = this.categories.find(c => c.id === this.activeCategoryFilter);
+            catFilterBar.classList.remove('hidden');
+            document.getElementById('activeCategoryFilterName').textContent = cat ? cat.name : 'Category';
+        } else {
+            catFilterBar.classList.add('hidden');
+        }
+
+        if (this.currentView === 'today') {
+            todayBanner.classList.remove('hidden');
+            filtersSec.classList.remove('hidden');
+            taskContainer.classList.remove('hidden');
+            titleElem.querySelector('span').textContent = "Today's Focus";
+            subtitleElem.textContent = "Complete active bets for today to earn points and avoid midnight penalties.";
+            this.renderTaskList();
+        } else if (this.currentView === 'planner') {
+            plannerContainer.classList.remove('hidden');
+            titleElem.querySelector('span').textContent = "Weekly Planner";
+            subtitleElem.textContent = "Schedule tasks across the week. Double-tap any day to zoom into Day View.";
+            this.renderWeeklyPlanner();
+        } else if (this.currentView === 'all') {
+            filtersSec.classList.remove('hidden');
+            taskContainer.classList.remove('hidden');
+            titleElem.querySelector('span').textContent = "All Tasks Pool";
+            subtitleElem.textContent = "All scheduled, recurring, and undated tasks.";
+            this.renderTaskList();
+        } else if (this.currentView === 'favorites') {
+            filtersSec.classList.remove('hidden');
+            taskContainer.classList.remove('hidden');
+            titleElem.querySelector('span').textContent = "Favorites";
+            subtitleElem.textContent = "High-priority starred tasks.";
+            this.renderTaskList();
+        } else if (this.currentView === 'aiAssistant') {
+            aiContainer.classList.remove('hidden');
+            headerBar.classList.add('hidden');
+            this.renderAiAssistant();
+        }
+    }
+
+    renderTaskList() {
+        const container = document.getElementById('taskContainer');
+        if (!container) return;
+
+        let list = [...this.tasks];
+
+        if (this.currentView === 'today') list = list.filter(t => this.isTaskScheduledForToday(t));
+        else if (this.currentView === 'favorites') list = list.filter(t => t.favorite);
+
+        if (this.activeCategoryFilter) {
+            list = list.filter(t => t.categoryId === this.activeCategoryFilter);
+        }
+
+        const todayISO = this.getTodayISO();
+        if (this.filterState === 'active') list = list.filter(t => !this.isTaskCompletedOnDate(t, todayISO));
+        else if (this.filterState === 'completed') list = list.filter(t => this.isTaskCompletedOnDate(t, todayISO));
+
+        if (this.searchQuery) {
+            list = list.filter(t => (t.title || '').toLowerCase().includes(this.searchQuery) || (t.description || '').toLowerCase().includes(this.searchQuery));
+        }
+
+        list = this.sortTasksByStartTime(list);
+
+        if (list.length === 0) {
+            container.innerHTML = `
+                <div class="p-12 rounded-2xl bg-slate-900/45 border border-slate-800/80 text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-slate-800/80 flex items-center justify-center mx-auto text-slate-500 text-2xl">
+                        <i class="fa-solid fa-clipboard-list"></i>
                     </div>
-                    <div class="flex items-center space-x-1.5 shrink-0">
-                        <div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center space-x-1 mr-1">
-                            <button onclick="app.openCategoryModal('${cat.id}')" class="p-1 text-slate-400 hover:text-indigo-400 transition" title="Edit Category"><i class="fa-solid fa-pen text-[10px]"></i></button>
-                            ${index > 0 ? `<button onclick="app.moveCategory('${cat.id}', -1, event)" class="p-1 text-slate-400 hover:text-white transition" title="Move Up"><i class="fa-solid fa-chevron-up text-[10px]"></i></button>` : ''}
-                            ${index < this.categories.length - 1 ? `<button onclick="app.moveCategory('${cat.id}', 1, event)" class="p-1 text-slate-400 hover:text-white transition" title="Move Down"><i class="fa-solid fa-chevron-down text-[10px]"></i></button>` : ''}
-                            ${cat.id !== 'cat-general' ? `<button onclick="app.deleteCategory('${cat.id}', event)" class="p-1 text-slate-400 hover:text-rose-400 transition" title="Delete Category"><i class="fa-solid fa-trash-can text-[10px]"></i></button>` : ''}
-                        </div>
-                        <span class="text-xs bg-slate-900/80 px-2 py-0.5 rounded-full text-slate-400 font-semibold">${catTaskCount}</span>
-                    </div>
+                    <h4 class="font-bold text-base text-slate-300">No tasks found</h4>
+                    <p class="text-xs text-slate-500">Create a new task or adjust filters.</p>
                 </div>
             `;
-        }).join('');
-    }
-
-    renderHeaderTitle() {
-        const titleElem = document.getElementById('currentViewTitle');
-        const subElem = document.getElementById('currentViewSubtitle');
-
-        if (this.currentView === 'aiAssistant') {
-            titleElem.firstElementChild.textContent = "AI Focus Assistant";
-            subElem.textContent = "Chat with your smart AI agent to instantly plan schedules and study materials.";
-        } else if (this.currentView === 'today') {
-            titleElem.firstElementChild.textContent = "Today's Focus";
-            subElem.textContent = "Complete active daily tasks for bonus points (+3 pts in specific time slot, +2 pts untimed).";
-        } else if (this.currentView === 'planner') {
-            titleElem.firstElementChild.textContent = "Weekly Planner";
-            subElem.textContent = "Schedule and organize tasks across calendar days. Double tap a day to zoom into full view.";
-        } else if (this.currentView === 'all') {
-            titleElem.firstElementChild.textContent = "All Tasks Pool";
-            subElem.textContent = "Tasks strictly sorted by category order (General, Work/Study, Health & Fitness, Personal).";
-        } else if (this.currentView === 'favorites') {
-            titleElem.firstElementChild.textContent = "Starred Favorites";
-            subElem.textContent = "High priority starred task items.";
-        } else {
-            const category = this.categories.find(c => c.id === this.currentView);
-            titleElem.firstElementChild.textContent = category ? category.name : "Category Tasks";
-            subElem.textContent = `Tasks cataloged under ${category ? category.name : 'Category'}.`;
-        }
-    }
-
-    renderTodayBanner() {
-        const todayBanner = document.getElementById('todayProgressBanner');
-        if (this.currentView !== 'today') {
-            todayBanner.classList.add('hidden');
             return;
         }
-        todayBanner.classList.remove('hidden');
 
-        const todayTasks = this.tasks.filter(t => this.isTaskScheduledForToday(t));
-        const completedCount = todayTasks.filter(t => this.isTaskCompletedOnDate(t, this.getTodayISO())).length;
-        const totalCount = todayTasks.length;
-        const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
-
-        document.getElementById('completedTodayCount').textContent = completedCount;
-        document.getElementById('totalTodayCount').textContent = totalCount;
-        document.getElementById('todayCompletionPercent').textContent = `${percent}%`;
+        container.innerHTML = list.map(t => this.renderTaskCardHTML(t, todayISO)).join('');
     }
 
-    renderPlanner() {
-        const grid = document.getElementById('plannerDaysGrid');
-        const exitZoomBtn = document.getElementById('exitDayZoomBtn');
-        const headerTitle = document.getElementById('plannerHeaderTitle');
-        const headerSubtitle = document.getElementById('plannerHeaderSubtitle');
-        const navControls = document.getElementById('weeklyNavControls');
-        const catBlocks = document.getElementById('categoryBlocksWrapper');
-        if (!grid) return;
+    renderTaskCardHTML(task, dateISO) {
+        if (!dateISO) dateISO = this.getTodayISO();
+        const isCompleted = this.isTaskCompletedOnDate(task, dateISO);
+        const isMissed = this.isTaskMissedOnDate(task, dateISO);
+        const category = this.categories.find(c => c.id === task.categoryId) || { name: 'General', color: '#6366f1', icon: 'fa-folder' };
+        const ptsValue = this.calculateTaskPointValue(task, dateISO);
+        const isScheduledToday = this.isTaskScheduledForToday(task);
 
-        const curr = new Date();
-        curr.setDate(curr.getDate() + (this.plannerWeekOffset * 7));
-        const currentDayOfWeek = curr.getDay();
-        const sunday = new Date(curr);
-        sunday.setDate(curr.getDate() - currentDayOfWeek);
+        const timeLabel = task.startTime ? `<span class="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-lg border border-amber-500/20 flex items-center space-x-1"><i class="fa-regular fa-clock"></i> <span>${task.startTime}${task.endTime ? ' - ' + task.endTime : ''}</span></span>` : '';
+
+        return `
+            <div onclick="app.openTaskDetail('${task.id}')" style="--category-color: ${category.color}" class="task-card-surface group p-4 rounded-2xl border ${isMissed ? 'border-rose-500/60 bg-rose-950/20' : (isScheduledToday && !isCompleted ? 'neon-today-card' : 'border-slate-800/80')} hover:border-indigo-500/50 transition cursor-pointer flex items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-center space-x-3.5 min-w-0 flex-1">
+                    ${isMissed ? `
+                        <button type="button" onclick="event.stopPropagation();" class="w-7 h-7 rounded-xl border-2 border-rose-500 bg-rose-500/20 flex items-center justify-center text-rose-500 shrink-0 cursor-not-allowed" title="Missed (Penalty -2 pts applied)">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    ` : `
+                        <button onclick="event.stopPropagation(); app.toggleTaskComplete('${task.id}', '${dateISO}')" class="w-7 h-7 rounded-xl border-2 ${isCompleted ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600 hover:border-emerald-400'} flex items-center justify-center transition shrink-0">
+                            ${isCompleted ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </button>
+                    `}
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-md text-white flex items-center space-x-1" style="background-color: ${category.color}">
+                                <i class="fa-solid ${category.icon || 'fa-folder'} text-[9px]"></i>
+                                <span>${category.name}</span>
+                            </span>
+                            ${timeLabel}
+                            ${isMissed ? `<span class="text-[10px] font-black text-rose-400 bg-rose-500/15 px-2 py-0.5 rounded-md border border-rose-500/30">MISSED (-2 pts)</span>` : `<span class="text-[10px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">+${ptsValue} pts</span>`}
+                            ${task.frequencyType === 'recurring' ? '<span class="text-[10px] text-cyan-400 font-bold bg-cyan-500/10 px-1.5 py-0.5 rounded"><i class="fa-solid fa-repeat"></i></span>' : ''}
+                        </div>
+                        <h4 class="font-extrabold text-sm sm:text-base text-white truncate ${isCompleted ? 'line-through text-slate-500' : (isMissed ? 'line-through text-rose-300/80' : '')}">${task.title}</h4>
+                        ${task.description ? `<p class="text-xs text-slate-400 truncate mt-0.5">${task.description}</p>` : ''}
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1.5 shrink-0">
+                    <button onclick="event.stopPropagation(); app.toggleTaskFavorite('${task.id}')" class="p-2 rounded-xl text-slate-400 hover:text-amber-400 transition">
+                        <i class="fa-${task.favorite ? 'solid text-amber-400' : 'regular'} fa-star"></i>
+                    </button>
+                    <button onclick="event.stopPropagation(); app.editTask('${task.id}')" class="p-2 rounded-xl text-slate-400 hover:text-indigo-400 transition">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button onclick="event.stopPropagation(); app.deleteTask('${task.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-400 transition">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    renderWeeklyPlanner() {
+        const grid = document.getElementById('plannerDaysGrid');
+        const rangeLabel = document.getElementById('plannerWeekRangeLabel');
+        const exitZoomBtn = document.getElementById('exitDayZoomBtn');
+        const navControls = document.getElementById('weeklyNavControls');
+        const headerTitle = document.getElementById('plannerHeaderTitle');
+        const catBlocksWrapper = document.getElementById('categoryBlocksWrapper');
+
+        if (!grid) return;
 
         if (this.zoomedDayISO) {
             exitZoomBtn.classList.remove('hidden');
             navControls.classList.add('hidden');
-            catBlocks.classList.add('hidden');
+            catBlocksWrapper.classList.add('hidden');
+            headerTitle.innerHTML = `<i class="fa-solid fa-calendar-day text-indigo-400"></i> <span>Day View: ${this.zoomedDayISO}</span>`;
             
-            const parts = this.zoomedDayISO.split('-');
-            const targetDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            headerTitle.innerHTML = `<i class="fa-solid fa-calendar-day text-indigo-400"></i> <span>${targetDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>`;
-            headerSubtitle.textContent = "Enlarged Day Schedule View (Today tasks give 2-3 pts, other days give 1 pt).";
-
             grid.className = "grid grid-cols-1 gap-4";
             let dayTasks = this.tasks.filter(t => this.isTaskScheduledForDate(t, this.zoomedDayISO));
             dayTasks = this.sortTasksByStartTime(dayTasks);
+            const archivedForDay = (this.archivedPlannerNotes && this.archivedPlannerNotes[this.zoomedDayISO]) ? this.archivedPlannerNotes[this.zoomedDayISO] : [];
 
-            const isToday = this.zoomedDayISO === this.getTodayISO();
+            const archivedHtml = archivedForDay.length > 0 ? `
+                <div class="pt-4 mt-4 border-t border-slate-800 space-y-2">
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Archived Completed (Auto-Cleared)</div>
+                    ${archivedForDay.map(n => `
+                        <div class="px-3 py-1.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-400 flex items-center space-x-2">
+                            <i class="fa-solid fa-check text-emerald-500 text-[10px]"></i>
+                            <span class="truncate line-through">${n.title}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
             grid.innerHTML = `
-                <div class="p-6 rounded-2xl bg-slate-900/90 border ${isToday ? 'border-indigo-500 neon-today-card shadow-indigo-500/20' : 'border-slate-800'} space-y-4">
-                    ${dayTasks.length === 0 ? '<p class="text-slate-400 text-sm text-center py-8 italic">No tasks scheduled for this day.</p>' : dayTasks.map(task => this.renderTaskCardHTML(task, this.zoomedDayISO)).join('')}
+                <div class="task-card-surface p-5 rounded-2xl border border-indigo-500/40 space-y-3 shadow-2xl">
+                    ${dayTasks.length === 0 && archivedForDay.length === 0 ? `<p class="text-center text-slate-400 text-xs py-8">No tasks scheduled for this day.</p>` : dayTasks.map(t => this.renderTaskCardHTML(t, this.zoomedDayISO)).join('')}
+                    ${archivedHtml}
                 </div>
             `;
             return;
@@ -4577,212 +4643,115 @@ class FocusQuestApp {
 
         exitZoomBtn.classList.add('hidden');
         navControls.classList.remove('hidden');
-        catBlocks.classList.remove('hidden');
+        catBlocksWrapper.classList.remove('hidden');
         headerTitle.innerHTML = `<i class="fa-solid fa-calendar-week text-indigo-400"></i> <span>Weekly Calendar Planner</span>`;
-        headerSubtitle.textContent = "Double-tap any day to zoom into day view. Today tasks give 2-3 pts; other days give 1 pt.";
         grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3";
 
-        const startWeekStr = sunday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        const saturday = new Date(sunday);
-        saturday.setDate(sunday.getDate() + 6);
-        const endWeekStr = saturday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        document.getElementById('plannerWeekRangeLabel').textContent = `${startWeekStr} - ${endWeekStr}`;
+        const now = new Date();
+        const currentDay = now.getDay() || 7; 
+        const monday = new Date(now);
+        monday.setDate(now.getDate() - currentDay + 1 + (this.plannerWeekOffset * 7));
 
-        let html = '';
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+
+        rangeLabel.textContent = `${monday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - ${sunday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+
+        const daysHTML = [];
+        const todayStr = this.getTodayISO();
+
         for (let i = 0; i < 7; i++) {
-            const d = new Date(sunday);
-            d.setDate(sunday.getDate() + i);
+            const d = new Date(monday);
+            d.setDate(monday.getDate() + i);
             const dateISO = d.toISOString().split('T')[0];
-            const isToday = dateISO === this.getTodayISO();
+            const isToday = dateISO === todayStr;
 
             let dayTasks = this.tasks.filter(t => this.isTaskScheduledForDate(t, dateISO));
             dayTasks = this.sortTasksByStartTime(dayTasks);
+            const archivedForDay = (this.archivedPlannerNotes && this.archivedPlannerNotes[dateISO]) ? this.archivedPlannerNotes[dateISO] : [];
 
-            html += `
-                <div ondblclick="app.zoomIntoDay('${dateISO}')" class="p-3 rounded-2xl bg-slate-900/75 border ${isToday ? 'border-indigo-500 neon-today-card shadow-indigo-500/20' : 'border-slate-800/80'} flex flex-col min-h-[160px] space-y-2.5 cursor-pointer hover:border-indigo-400 transition" title="Double tap to expand day view">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            daysHTML.push(`
+                <div ondblclick="app.openDayZoomView('${dateISO}')" class="task-card-surface p-3 rounded-2xl border ${isToday ? 'border-indigo-500 ring-1 ring-indigo-500/30' : 'border-slate-800/80'} flex flex-col min-h-[260px] cursor-pointer hover:border-indigo-400 transition select-none">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800/80">
                         <div>
-                            <div class="text-[10px] font-bold uppercase tracking-wider ${isToday ? 'text-indigo-400' : 'text-slate-400'}">${d.toLocaleDateString('en-US', { weekday: 'short' })}</div>
+                            <div class="text-[10px] uppercase font-bold ${isToday ? 'text-indigo-400' : 'text-slate-400'}">${d.toLocaleDateString('en-US', { weekday: 'short' })}</div>
                             <div class="text-sm font-black text-white">${d.getDate()}</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 font-bold">${dayTasks.length}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">${dayTasks.length}</span>
                     </div>
-                    <div class="space-y-1.5 flex-1">
-                        ${dayTasks.map(task => {
-                            const cat = this.categories.find(c => c.id === task.categoryId) || { color: '#6366f1' };
-                            const isCompleted = this.isTaskCompletedOnDate(task, dateISO);
-                            const isMissed = this.isTaskMissedOnDate(task, dateISO);
+                    <div class="flex-1 space-y-2 overflow-y-auto pr-0.5">
+                        ${dayTasks.map(t => {
+                            const isComp = this.isTaskCompletedOnDate(t, dateISO);
+                            const isMissed = this.isTaskMissedOnDate(t, dateISO);
+                            const cat = this.categories.find(c => c.id === t.categoryId) || { color: '#6366f1' };
                             return `
-                                <div onclick="app.openTaskDetail('${task.id}')" class="p-2 rounded-xl bg-slate-950/80 border ${isMissed ? 'border-rose-500/60 bg-rose-950/20' : 'border-slate-800/90 hover:border-slate-700'} cursor-pointer text-xs flex items-start space-x-2 transition">
+                                <div onclick="event.stopPropagation(); app.openTaskDetail('${t.id}')" class="p-2 rounded-xl bg-slate-950/90 border ${isMissed ? 'border-rose-500/60 bg-rose-950/25' : 'border-slate-800'} text-xs flex items-start space-x-2 hover:border-indigo-500/50 transition">
                                     ${isMissed ? `
-                                        <span class="w-4 h-4 rounded-md bg-rose-600/25 border border-rose-500 text-rose-400 flex items-center justify-center shrink-0 mt-0.5" title="Missed (Midnight Penalty)">
-                                            <i class="fa-solid fa-xmark text-[10px] font-black"></i>
+                                        <span class="w-4 h-4 rounded-md border border-rose-500 bg-rose-500/20 text-rose-500 flex items-center justify-center shrink-0 mt-0.5" title="Missed">
+                                            <i class="fa-solid fa-xmark text-[9px]"></i>
                                         </span>
                                     ` : `
-                                        <input type="checkbox" onclick="event.stopPropagation(); app.toggleTaskComplete('${task.id}', '${dateISO}')" ${isCompleted ? 'checked' : ''} class="mt-0.5 rounded bg-slate-900 border-slate-700 text-indigo-600 cursor-pointer shrink-0">
+                                        <button onclick="event.stopPropagation(); app.toggleTaskComplete('${t.id}', '${dateISO}')" class="w-4 h-4 rounded-md border ${isComp ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600'} flex items-center justify-center shrink-0 mt-0.5">
+                                            ${isComp ? '<i class="fa-solid fa-check text-[8px]"></i>' : ''}
+                                        </button>
                                     `}
                                     <div class="min-w-0 flex-1">
-                                        <div class="font-semibold text-[11px] truncate ${isMissed ? 'text-rose-300 line-through' : (isCompleted ? 'line-through text-slate-500' : 'text-slate-200')}">${task.title}</div>
-                                        ${task.startTime ? `<div class="text-[9px] text-indigo-400 font-mono font-bold mt-0.5">${task.startTime}</div>` : ''}
-                                        <div class="w-full h-0.5 rounded-full mt-1" style="background-color: ${isMissed ? '#f43f5e' : cat.color}; opacity: 0.7"></div>
+                                        <div class="flex items-center space-x-1">
+                                            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${cat.color}"></span>
+                                            <span class="font-bold text-slate-200 truncate ${isComp ? 'line-through text-slate-500' : (isMissed ? 'line-through text-rose-300/80' : '')}">${t.title}</span>
+                                        </div>
+                                        ${t.startTime ? `<div class="text-[9px] text-amber-400 font-mono mt-0.5">${t.startTime}</div>` : ''}
                                     </div>
                                 </div>
                             `;
                         }).join('')}
-                    </div>
-                </div>
-            `;
-        }
-        grid.innerHTML = html;
-
-        const poolsContainer = document.getElementById('plannerCategoryPoolsContainer');
-        if (poolsContainer) {
-            poolsContainer.innerHTML = this.categories.map(cat => {
-                const catTasks = this.tasks.filter(t => t.categoryId === cat.id);
-                return `
-                    <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center space-x-2">
-                                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${cat.color}"></span>
-                                <span class="font-bold text-xs text-white truncate">${cat.name}</span>
+                        ${archivedForDay.map(n => `
+                            <div class="px-2 py-1 rounded-lg bg-slate-900/60 border border-slate-800/70 text-[10px] text-slate-400 flex items-center space-x-1.5" title="Archiviert nach 7 Tagen">
+                                <i class="fa-solid fa-check text-emerald-500 text-[8px] shrink-0"></i>
+                                <span class="truncate line-through">${n.title}</span>
                             </div>
-                            <span class="text-[10px] font-bold text-slate-400">${catTasks.length}</span>
-                        </div>
-                        <div class="space-y-1 max-h-32 overflow-y-auto">
-                            ${catTasks.slice(0, 4).map(t => `
-                                <div onclick="app.openTaskDetail('${t.id}')" class="text-[11px] p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 truncate cursor-pointer hover:border-indigo-500/40 transition">
-                                    ${t.title}
-                                </div>
-                            `).join('')}
-                        </div>
+                        `).join('')}
                     </div>
-                `;
-            }).join('');
+                </div>
+            `);
         }
+
+        grid.innerHTML = daysHTML.join('');
+        this.renderCategoryPoolsInPlanner();
     }
 
-    renderTaskCardHTML(task, dateISO) {
-        const cat = this.categories.find(c => c.id === task.categoryId) || { name: 'General', color: '#6366f1' };
-        const isTodayView = this.currentView === 'today';
-        const isCompleted = this.isTaskCompletedOnDate(task, dateISO);
-        const isMissed = this.isTaskMissedOnDate(task, dateISO);
-        const pointValue = this.calculateTaskPointValue(task, dateISO);
-        const activeSeasonClass = this.getEffectiveSeasonClass();
-        const seasonCardClass = activeSeasonClass ? `${activeSeasonClass}-card` : '';
-
-        return `
-            <div onclick="app.openTaskDetail('${task.id}')" style="--category-color: ${isMissed ? '#f43f5e' : cat.color};" class="group p-4 rounded-2xl task-card-surface border ${isMissed ? 'border-rose-500/60' : (isTodayView && !isCompleted ? 'neon-today-card' : 'border-slate-800/80 hover:border-slate-700')} ${seasonCardClass} flex items-start space-x-4 shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer relative overflow-visible">
-                ${isMissed ? `
-                    <div class="mt-0.5 w-6 h-6 rounded-lg border-2 border-rose-500 bg-rose-600/25 text-rose-400 flex items-center justify-center shrink-0" title="Missed Task (Midnight Penalty)">
-                        <i class="fa-solid fa-xmark text-sm font-black"></i>
-                    </div>
-                ` : `
-                    <button onclick="event.stopPropagation(); app.toggleTaskComplete('${task.id}', '${dateISO}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition shrink-0 ${isCompleted ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600 hover:border-indigo-500 text-transparent'}">
-                        <i class="fa-solid fa-check text-xs font-black"></i>
-                    </button>
-                `}
-                <div class="flex-1 min-w-0 space-y-1">
-                    <div class="flex items-center space-x-2">
-                        <span class="font-bold text-sm sm:text-base ${isMissed ? 'text-rose-300 line-through' : (isCompleted ? 'line-through text-slate-500' : 'text-white')} truncate">${task.title}</span>
-                        ${task.favorite ? '<i class="fa-solid fa-star text-amber-400 text-xs"></i>' : ''}
-                    </div>
-                    ${task.description ? `<p class="text-xs text-slate-400 line-clamp-1">${task.description}</p>` : ''}
-                    <div class="flex flex-wrap items-center gap-2 pt-1 text-[10px]">
-                        <span class="px-2 py-0.5 rounded-full text-white font-bold" style="background-color: ${cat.color}">${cat.name}</span>
-                        ${task.startTime ? `<span class="px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 font-mono font-bold border border-indigo-500/30"><i class="fa-regular fa-clock mr-1"></i>${task.startTime}${task.endTime ? ' - ' + task.endTime : ''}</span>` : ''}
-                        <span class="px-2 py-0.5 rounded-full ${isMissed ? 'bg-rose-500/15 text-rose-400 border-rose-500/30' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'} font-bold border">${isMissed ? '-2 pts (Missed)' : `+${pointValue} pts`}</span>
-                        ${task.frequencyType === 'recurring' ? '<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold border border-slate-700"><i class="fa-solid fa-repeat mr-1"></i>Recurring</span>' : ''}
-                    </div>
-                </div>
-                <div class="flex items-center space-x-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
-                    <button onclick="event.stopPropagation(); app.toggleTaskFavorite('${task.id}')" class="p-2 rounded-xl hover:bg-slate-800 ${task.favorite ? 'text-amber-400' : 'text-slate-400'} transition" title="Toggle Favorite"><i class="fa-solid fa-star text-xs"></i></button>
-                    <button onclick="event.stopPropagation(); app.editTask('${task.id}')" class="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition" title="Edit Task"><i class="fa-solid fa-pen text-xs"></i></button>
-                    <button onclick="event.stopPropagation(); app.deleteTask('${task.id}')" class="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-rose-400 transition" title="Delete Task"><i class="fa-solid fa-trash-can text-xs"></i></button>
-                </div>
-            </div>
-        `;
-    }
-
-    renderTaskList() {
-        const container = document.getElementById('taskContainer');
-        const filterBar = document.getElementById('activeCategoryFilterBar');
+    renderCategoryPoolsInPlanner() {
+        const container = document.getElementById('plannerCategoryPoolsContainer');
         if (!container) return;
 
-        let filtered = this.tasks;
-
-        if (this.currentView === 'today') {
-            filtered = filtered.filter(t => this.isTaskScheduledForToday(t));
-        } else if (this.currentView === 'favorites') {
-            filtered = filtered.filter(t => t.favorite);
-        } else if (this.currentView !== 'all' && this.currentView !== 'planner' && this.currentView !== 'aiAssistant') {
-            filtered = filtered.filter(t => t.categoryId === this.currentView);
-        }
-
-        if (this.activeCategoryFilter) {
-            filtered = filtered.filter(t => t.categoryId === this.activeCategoryFilter);
-            const cat = this.categories.find(c => c.id === this.activeCategoryFilter);
-            document.getElementById('activeCategoryFilterName').textContent = cat ? cat.name : 'Category';
-            filterBar.classList.remove('hidden');
-        } else {
-            filterBar.classList.add('hidden');
-        }
-
-        if (this.filterState === 'active') {
-            filtered = filtered.filter(t => !this.isTaskCompletedOnDate(t, this.getTodayISO()));
-        } else if (this.filterState === 'completed') {
-            filtered = filtered.filter(t => this.isTaskCompletedOnDate(t, this.getTodayISO()));
-        }
-
-        if (this.searchQuery) {
-            filtered = filtered.filter(t => 
-                t.title.toLowerCase().includes(this.searchQuery) || 
-                (t.description && t.description.toLowerCase().includes(this.searchQuery))
-            );
-        }
-
-        if (this.currentView === 'all' && !this.activeCategoryFilter) {
-            const catOrderMap = {};
-            this.categories.forEach((c, idx) => catOrderMap[c.id] = idx);
-            filtered.sort((a, b) => {
-                const orderA = catOrderMap[a.categoryId] ?? 999;
-                const orderB = catOrderMap[b.categoryId] ?? 999;
-                if (orderA !== orderB) return orderA - orderB;
-                if (!a.startTime && !b.startTime) return 0;
-                if (!a.startTime) return 1;
-                if (!b.startTime) return -1;
-                return a.startTime.localeCompare(b.startTime);
-            });
-        } else {
-            filtered = this.sortTasksByStartTime(filtered);
-        }
-
-        if (filtered.length === 0) {
-            container.innerHTML = `
-                <div class="p-12 text-center rounded-2xl bg-slate-900/40 border border-dashed border-slate-700/80 space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-500 flex items-center justify-center mx-auto text-xl">
-                        <i class="fa-solid fa-inbox"></i>
+        container.innerHTML = this.categories.map(cat => {
+            const catTasks = this.tasks.filter(t => t.categoryId === cat.id && !t.completed);
+            return `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-white flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full" style="background-color: ${cat.color}"></span>
+                            <span>${cat.name}</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-bold">${catTasks.length}</span>
                     </div>
-                    <h4 class="font-bold text-slate-300">No tasks found</h4>
-                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Add a new task or adjust your filters to get started.</p>
+                    <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                        ${catTasks.map(t => `
+                            <div onclick="app.openTaskDetail('${t.id}')" class="p-2 rounded-lg bg-slate-950/90 border border-slate-800 text-[11px] font-medium text-slate-300 truncate cursor-pointer hover:border-indigo-500/40">
+                                ${t.title}
+                            </div>
+                        `).join('')}
+                    </div>
                 </div>
             `;
-            return;
-        }
-
-        const todayISO = this.getTodayISO();
-        container.innerHTML = filtered.map(task => this.renderTaskCardHTML(task, todayISO)).join('');
-    }
-
-    updateNavigationBadges() {
-        const todayISO = this.getTodayISO();
-        document.getElementById('todayCountBadge').textContent = this.tasks.filter(t => this.isTaskScheduledForToday(t) && !this.isTaskCompletedOnDate(t, todayISO)).length;
-        document.getElementById('plannerCountBadge').textContent = this.tasks.length;
-        document.getElementById('allCountBadge').textContent = this.tasks.filter(t => !this.isTaskCompletedOnDate(t, todayISO)).length;
-        document.getElementById('favoritesCountBadge').textContent = this.tasks.filter(t => t.favorite).length;
+        }).join('');
     }
 }
 
-const app = new FocusQuestApp();
+let app;
+window.addEventListener('DOMContentLoaded', () => {
+    app = new FocusQuestApp();
+});
 </script>
 </body>
 </html>
