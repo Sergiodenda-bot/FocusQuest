@@ -1252,6 +1252,7 @@ const FIREBASE_CONFIG = {
 };
 
 const CREATOR_WORKSPACE_KEY = 'FQCREATOR2026';
+const CREATOR_MIN_COINS = 1000000;
 
 const PET_CATALOGUE = [
     { id: 'pet-cat', type: 'pet', group: 'Mammals', subGroup: 'Carnivores', name: 'Focus Kitten', cost: 15, icon: '🐱', desc: 'A cozy house cat cheering your study sessions.' },
@@ -1398,8 +1399,16 @@ collectionCounts.forEach(count => {
 
 class FocusQuestApp {
     constructor() {
-        this.syncCode = localStorage.getItem('focusquest_sync_code') || this.generateSyncCode();
-        this.previousRegularSyncCode = localStorage.getItem('focusquest_regular_sync_code') || (this.syncCode.toUpperCase() !== CREATOR_WORKSPACE_KEY ? this.syncCode : null);
+        const rawCode = localStorage.getItem('focusquest_sync_code');
+        const normalizedInitialCode = rawCode ? rawCode.trim().toUpperCase() : '';
+        this.syncCode = normalizedInitialCode === CREATOR_WORKSPACE_KEY
+            ? CREATOR_WORKSPACE_KEY
+            : (rawCode ? rawCode.trim() : this.generateSyncCode());
+
+        const storedRegularCode = localStorage.getItem('focusquest_regular_sync_code');
+        this.previousRegularSyncCode = storedRegularCode
+            ? storedRegularCode.trim()
+            : (this.syncCode.toUpperCase() !== CREATOR_WORKSPACE_KEY ? this.syncCode : null);
 
         this.tasks = [];
         this.archivedPlannerNotes = {}; // { [dateISO]: [{ id, title, completedAt }] }
@@ -1487,14 +1496,34 @@ class FocusQuestApp {
         };
     }
 
-    isCreatorMode() {
-        return (this.syncCode || '').toUpperCase() === CREATOR_WORKSPACE_KEY;
+    isCreatorMode(code = this.syncCode) {
+        return String(code || '').trim().toUpperCase() === CREATOR_WORKSPACE_KEY;
+    }
+
+    ensureCreatorCoinsFloor(persist = false) {
+        if (!this.isCreatorMode()) return false;
+        if (!this.user) this.user = this.getDefaultUser();
+        const currentPts = Number(this.user.points || 0);
+        if (currentPts < CREATOR_MIN_COINS) {
+            this.user.points = CREATOR_MIN_COINS;
+            const minXp = CREATOR_MIN_COINS * 10;
+            if (Number(this.user.xp || 0) < minXp) {
+                this.user.xp = minXp;
+            }
+            this.calculateLevelProgress();
+            if (persist) {
+                this.saveLocalStorage(false);
+            }
+            return true;
+        }
+        return false;
     }
 
     init() {
         this.setupModalBackdropListeners();
         this.setupDateHeader();
         this.loadLocalStorage();
+        this.ensureCreatorCoinsFloor(true);
         this.initFirebase();
         this.checkMidnightAutoSettlement();
         this.cleanupOldCompletedTasks();
@@ -1524,7 +1553,8 @@ class FocusQuestApp {
     }
 
     getStorageKey(key) {
-        const sanitized = (this.syncCode || 'DEFAULT').replace(/[.#$/[\]]/g, "_");
+        const effectiveCode = this.isCreatorMode() ? CREATOR_WORKSPACE_KEY : (this.syncCode || 'DEFAULT');
+        const sanitized = effectiveCode.replace(/[.#$/[\]]/g, "_");
         return `focusquest_${key}_${sanitized}`;
     }
 
@@ -1683,7 +1713,6 @@ class FocusQuestApp {
                 this.stopActiveVoiceInput();
                 this.showMotivationalToast("🎤 Kein Mikrofon gefunden. Bitte prüfe dein Aufnahmegerät.");
             } else if (event.error === 'no-speech') {
-                // Keep listening if user just paused while speaking long sentences
                 return;
             } else if (event.error === 'aborted') {
                 this.stopActiveVoiceInput();
@@ -1694,7 +1723,6 @@ class FocusQuestApp {
         };
 
         recognition.onend = () => {
-            // Auto-restart if user has not manually turned the mic off
             if (this.isMicManuallyActive && this.activeMicInputId === inputId) {
                 try {
                     recognition.start();
@@ -1771,17 +1799,14 @@ class FocusQuestApp {
         let removedCount = 0;
 
         this.tasks = this.tasks.filter(task => {
-            // Multiple-Day & Recurring tasks are ALWAYS excluded
             if (task.frequencyType === 'multiple' || task.frequencyType === 'recurring') {
                 return true;
             }
-            // Only remove completed one-time or undated tasks
             const isCompleted = !!task.completed;
             if (!isCompleted) return true;
 
             const completedTs = task.completedAt || task.updatedAt || 0;
             if (completedTs > 0 && (now - completedTs) >= sevenDaysMs) {
-                // Leave a small archived trace/note in the Weekly Planner on that day
                 const traceDate = task.lastCompletedDate || task.dueDate || this.getTodayISO();
                 if (!this.archivedPlannerNotes) this.archivedPlannerNotes = {};
                 if (!Array.isArray(this.archivedPlannerNotes[traceDate])) {
@@ -1873,16 +1898,18 @@ class FocusQuestApp {
     }
 
     connectFirebaseSync() {
-        if (!this.db || !this.syncCode) return;
-        // Strict isolation: Creator workspace never syncs with regular user Firebase paths
+        // Strict isolation: Special/Creator mode never connects or syncs with Firebase
         if (this.isCreatorMode()) {
             if (this.dbRef) {
-                this.dbRef.off();
+                try { this.dbRef.off(); } catch (e) {}
                 this.dbRef = null;
             }
+            this.ensureCreatorCoinsFloor(true);
             this.updateSyncBadge(true, 'Isolated');
             return;
         }
+
+        if (!this.db || !this.syncCode) return;
 
         this.updateSyncBadge(true, 'Syncing...');
         const sanitizedCode = this.syncCode.replace(/[.#$/[\]]/g, "_");
@@ -1894,6 +1921,17 @@ class FocusQuestApp {
         this.dbRef = this.db.ref('users/' + sanitizedCode);
 
         this.dbRef.on('value', (snapshot) => {
+            // Double-guard against any race condition if switched into Special Mode
+            if (this.isCreatorMode()) {
+                if (this.dbRef) {
+                    try { this.dbRef.off(); } catch (e) {}
+                    this.dbRef = null;
+                }
+                this.ensureCreatorCoinsFloor(true);
+                this.updateSyncBadge(true, 'Isolated');
+                return;
+            }
+
             const cloudData = snapshot.val();
             if (cloudData) {
                 this.isSyncingFromCloud = true;
@@ -1983,6 +2021,8 @@ class FocusQuestApp {
 
     forceSynchronizeAllDispositivos() {
         if (this.isCreatorMode()) {
+            this.ensureCreatorCoinsFloor(true);
+            this.render();
             this.showMotivationalToast("Dieser Modus ist lokal isoliert und synchronisiert nicht mit der regulären Version.");
             return;
         }
@@ -2009,12 +2049,15 @@ class FocusQuestApp {
     }
 
     saveLocalStorage(pushToCloud = true) {
+        if (this.isCreatorMode()) {
+            this.ensureCreatorCoinsFloor(false);
+        }
         localStorage.setItem(this.getStorageKey('tasks'), JSON.stringify(this.tasks));
         localStorage.setItem(this.getStorageKey('archivedNotes'), JSON.stringify(this.archivedPlannerNotes));
         localStorage.setItem(this.getStorageKey('categories'), JSON.stringify(this.categories));
         localStorage.setItem(this.getStorageKey('aiChats'), JSON.stringify(this.aiChats));
         localStorage.setItem(this.getStorageKey('user'), JSON.stringify(this.user));
-        localStorage.setItem('focusquest_sync_code', this.syncCode);
+        localStorage.setItem('focusquest_sync_code', this.isCreatorMode() ? CREATOR_WORKSPACE_KEY : this.syncCode);
         if (!this.isCreatorMode()) {
             this.previousRegularSyncCode = this.syncCode;
             localStorage.setItem('focusquest_regular_sync_code', this.syncCode);
@@ -2029,7 +2072,6 @@ class FocusQuestApp {
         const storedChats = localStorage.getItem(this.getStorageKey('aiChats'));
         const storedUser = localStorage.getItem(this.getStorageKey('user'));
 
-        // Always reset in-memory state first so workspaces never leak into each other
         this.tasks = storedTasks ? JSON.parse(storedTasks) : [];
         this.archivedPlannerNotes = storedNotes ? JSON.parse(storedNotes) : {};
         this.categories = storedCats ? JSON.parse(storedCats) : this.getDefaultCategories();
@@ -2044,7 +2086,19 @@ class FocusQuestApp {
         ];
         if (this.aiChats.length > 0) this.currentAiChatId = this.aiChats[0].id;
 
-        this.user = storedUser ? { ...this.getDefaultUser(), ...JSON.parse(storedUser) } : this.getDefaultUser();
+        let parsedUser = null;
+        if (storedUser) {
+            try { parsedUser = JSON.parse(storedUser); } catch (e) { parsedUser = null; }
+        }
+        this.user = parsedUser ? { ...this.getDefaultUser(), ...parsedUser } : this.getDefaultUser();
+
+        if (this.isCreatorMode()) {
+            if (!parsedUser || typeof parsedUser.points !== 'number' || parsedUser.points < CREATOR_MIN_COINS) {
+                this.user.points = CREATOR_MIN_COINS;
+                this.user.xp = Math.max(Number(this.user.xp || 0), CREATOR_MIN_COINS * 10);
+                this.calculateLevelProgress();
+            }
+        }
 
         if (this.user.streakFreezes === undefined) this.user.streakFreezes = 0;
         if (this.user.autoDeleteCompleted === undefined) this.user.autoDeleteCompleted = false;
@@ -2297,22 +2351,18 @@ class FocusQuestApp {
         if (!dateISO) dateISO = this.getTodayISO();
         const todayISO = this.getTodayISO();
 
-        // Undated tasks ALWAYS give 1 point
         if (task.frequencyType === 'undated') {
             return 1;
         }
 
-        // Tasks not scheduled for today give 1 point
         if (dateISO !== todayISO || !this.isTaskScheduledForDate(task, todayISO)) {
             return 1;
         }
 
-        // Scheduled for today without time slot -> 2 points
         if (!task.startTime) {
             return 2;
         }
 
-        // Scheduled for today WITH time slot -> 3 points ONLY if inside Start-End window
         const now = new Date();
         const currentHM = now.toTimeString().substring(0, 5);
         const startTime = task.startTime;
@@ -2346,7 +2396,6 @@ class FocusQuestApp {
         let missedTasksCount = 0;
 
         this.tasks.forEach(task => {
-            // Undated tasks are never penalized
             if (task.frequencyType === 'undated') return;
 
             const wasAlreadyMissed = this.isTaskMissedOnDate(task, settlementDate);
@@ -2367,7 +2416,6 @@ class FocusQuestApp {
                     task.missedDates.push(settlementDate);
                 }
 
-                // Keep task with red cross (do NOT delete it)
                 task.completed = false;
                 task.updatedAt = Date.now();
             }
@@ -2381,7 +2429,6 @@ class FocusQuestApp {
                 this.user.currentStreak = 0;
             }
 
-            // Always deduct 2 points per uncompleted task scheduled for this day
             const penaltyPoints = missedTasksCount * 2;
             this.user.points = Math.max(0, (this.user.points || 0) - penaltyPoints);
             this.user.xp = Math.max(0, (this.user.xp || 0) - (penaltyPoints * 10));
@@ -2532,6 +2579,8 @@ class FocusQuestApp {
         if (modal) {
             modal.classList.remove('hidden');
             if (modalId === 'shopModal') {
+                this.ensureCreatorCoinsFloor(true);
+                this.renderSidebarStats();
                 this.renderShop();
             } else if (modalId === 'debugModal') {
                 this.renderDebugSummary();
@@ -3305,7 +3354,7 @@ class FocusQuestApp {
             if (!conflict) {
                 return { startTime: toHM(candidateStart), endTime: toHM(candidateEnd) };
             }
-            candidateStart = conflict.end + 15; // 15 min buffer after existing task
+            candidateStart = conflict.end + 15;
         }
         return { startTime: toHM(preferredStartMin), endTime: toHM(Math.min(latestEnd, preferredStartMin + durationMinutes)) };
     }
@@ -3487,7 +3536,6 @@ class FocusQuestApp {
             this.tasks.unshift(newTask);
         });
 
-        // Save confirmed plan into chat memory so follow-up "change this again" requests know what to edit
         const chat = this.aiChats.find(c => c.id === this.currentAiChatId);
         if (chat) {
             chat.lastConfirmedPlan = {
@@ -3518,7 +3566,6 @@ class FocusQuestApp {
     }
 
     extractPreferredStartMinutes(lower) {
-        // Explicit time like "16:00", "16:30", "ab 16 Uhr", "16 uhr"
         const explicitColon = lower.match(/(?:ab\s*)?(\d{1,2}):(\d{2})/);
         if (explicitColon) {
             const h = parseInt(explicitColon[1], 10);
@@ -3618,7 +3665,6 @@ class FocusQuestApp {
             return null;
         };
 
-        // 0. Conversation Memory: Handle "Ändere das jetzt noch mal bitte..." based on last confirmed plan
         const isModificationRequest = lower.includes('änder') || lower.includes('verschieb') || lower.includes('change') || lower.includes('modify') || lower.includes('noch mal') || lower.includes('anpassen') || lower.includes('update');
         if (isModificationRequest && chat && chat.lastConfirmedPlan && !this.aiPlanningState[chatId]) {
             const prev = chat.lastConfirmedPlan;
@@ -3658,7 +3704,6 @@ class FocusQuestApp {
             return this.buildProposalHtml(proposalId, headerText, proposedTasks, lang);
         }
 
-        // 1. If waiting for user's details for a previously requested study plan:
         const pendingPlan = this.aiPlanningState[chatId];
         if (pendingPlan) {
             let uniqueDates = this.extractAllMentionedDates(lower, ctx);
@@ -3679,7 +3724,6 @@ class FocusQuestApp {
             if (hourMatch) durationMinutes = Math.max(30, Math.round(parseFloat(hourMatch[1].replace(',', '.')) * 60));
             else if (minMatch) durationMinutes = Math.max(20, parseInt(minMatch[1], 10));
 
-            // Strictly honor explicit time (e.g. "ab 16:00 nachmittags" -> 16:00, NOT 14:00)
             const preferredStartMin = this.extractPreferredStartMinutes(lower) ?? (16 * 60);
 
             const subject = pendingPlan.subject || 'Lernen';
@@ -3716,7 +3760,6 @@ class FocusQuestApp {
             return this.buildProposalHtml(proposalId, headerText, proposedTasks, lang);
         }
 
-        // 2. Detect new planning request -> ask targeted follow-up questions first!
         const detectedSubject = detectSubject(userText);
         const subject = detectedSubject || (lang === 'en' ? 'Study Session' : (lang === 'es' ? 'Estudio' : (lang === 'fr' ? 'Révision' : (lang === 'it' ? 'Studio' : 'Lern-Einheit'))));
         const multiDatesMatch = userText.match(/Target Dates:\s*([^\]]+)/i);
@@ -3774,7 +3817,6 @@ class FocusQuestApp {
             return questions[lang] || questions.de;
         }
 
-        // 3. Explicit multi-date override button creates direct conflict-free preview
         if (multiDatesMatch) {
             const targetDates = multiDatesMatch[1].split(',').map(s => s.trim()).filter(Boolean);
             const preferredStartMin = this.extractPreferredStartMinutes(lower) ?? (16 * 60);
@@ -3885,6 +3927,7 @@ class FocusQuestApp {
     }
 
     renderShop() {
+        this.ensureCreatorCoinsFloor(true);
         const container = document.getElementById('shopItemsContainer');
         document.getElementById('shopUserPoints').textContent = this.user.points;
         if (!container) return;
@@ -4257,20 +4300,27 @@ class FocusQuestApp {
     }
 
     switchToWorkspaceCode(newCode, showSecretToast = true) {
+        const normalizedTarget = String(newCode || '').trim();
+        const targetIsCreator = this.isCreatorMode(normalizedTarget);
+        const resolvedTargetCode = targetIsCreator ? CREATOR_WORKSPACE_KEY : normalizedTarget;
+
         // Save current workspace cleanly BEFORE switching
         this.saveLocalStorage(!this.isCreatorMode());
 
         // Detach previous Firebase listener completely so nothing leaks across workspaces
         if (this.dbRef) {
-            this.dbRef.off();
+            try { this.dbRef.off(); } catch (e) {}
             this.dbRef = null;
         }
 
-        this.syncCode = newCode;
+        this.syncCode = resolvedTargetCode;
         localStorage.setItem('focusquest_sync_code', this.syncCode);
 
         // Load isolated workspace data
         this.loadLocalStorage();
+        if (this.isCreatorMode()) {
+            this.ensureCreatorCoinsFloor(true);
+        }
         this.connectFirebaseSync();
         this.render();
 
@@ -4285,11 +4335,10 @@ class FocusQuestApp {
 
     applySyncCodeInput() {
         const inputEl = document.getElementById('syncCodeDisplay');
-        const newCode = (inputEl.value || '').trim().toUpperCase();
+        const newCode = (inputEl.value || '').trim();
         if (!newCode) return;
 
-        // If entering secret creator mode, keep regular sync code safely stored & clear visible input
-        if (newCode === CREATOR_WORKSPACE_KEY) {
+        if (this.isCreatorMode(newCode)) {
             if (!this.isCreatorMode()) {
                 this.previousRegularSyncCode = this.syncCode;
                 localStorage.setItem('focusquest_regular_sync_code', this.syncCode);
@@ -4349,6 +4398,7 @@ class FocusQuestApp {
     }
 
     render() {
+        this.ensureCreatorCoinsFloor(false);
         this.renderSidebarStats();
         this.renderCategoryNav();
         this.renderMainViewContent();
